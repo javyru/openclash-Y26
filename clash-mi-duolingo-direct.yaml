@@ -1,0 +1,2745 @@
+port: 7890
+socks-port: 7891
+redir-port: 7892
+tproxy-port: 0
+mixed-port: 7890
+ss-config: ""
+vmess-config: ""
+inbound-tfo: false
+inbound-mptcp: false
+authentication: []
+skip-auth-prefixes: []
+lan-allowed-ips:
+    - 0.0.0.0/0
+    - ::/0
+lan-disallowed-ips: []
+allow-lan: false
+bind-address: '*'
+mode: rule
+unified-delay: true
+log-level: error
+ipv6: true
+external-controller: 127.0.0.1:9090
+external-controller-routing-mark: 0
+external-controller-pipe: ""
+external-controller-unix: ""
+external-controller-tls: ""
+external-controller-cors:
+    allow-origins:
+        - '*'
+    allow-private-network: true
+external-ui: ""
+external-ui-url: https://github.com/MetaCubeX/metacubexd/archive/refs/heads/gh-pages.zip
+external-ui-name: ""
+external-doh-server: ""
+secret: 8c697ed19b9097b7
+interface-name: ""
+routing-mark: 0
+tunnels: []
+geo-auto-update: false
+geo-update-interval: 24
+geodata-mode: false
+geodata-loader: memconservative
+geosite-matcher: ""
+tcp-concurrent: false
+find-process-mode: "off"
+global-client-fingerprint: ""
+global-ua: clash.meta/1.19.32
+etag-support: true
+keep-alive-idle: 0
+keep-alive-interval: 0
+disable-keep-alive: false
+proxy-providers: {}
+rule-providers:
+    geoip-ruleset-cn:
+        behavior: ipcidr
+        format: mrs
+        interval: 172800
+        path: ./ruleset/geoip/cn.mrs
+        proxy: "\U0001F310自动选择"
+        type: http
+        url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geoip/cn.mrs
+    geosite-ruleset-cn:
+        behavior: domain
+        format: mrs
+        interval: 172800
+        path: ./ruleset/geosite/cn.mrs
+        proxy: "\U0001F310自动选择"
+        type: http
+        url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/cn.mrs
+    geosite-ruleset-geolocation-!cn:
+        behavior: domain
+        format: mrs
+        interval: 172800
+        path: ./ruleset/geosite/geolocation-!cn.mrs
+        proxy: "\U0001F310自动选择"
+        type: http
+        url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/geolocation-!cn.mrs
+proxies:
+    - cipher: chacha20-ietf
+      name: 请看公告
+      password: warning-node
+      port: 1
+      server: www.baidu.com
+      type: ss
+      udp: true
+    - cipher: chacha20-ietf
+      name: ⚠️ 流量剩余不足 30％
+      password: warning-node
+      port: 1
+      server: www.baidu.com
+      type: ss
+      udp: true
+    - cipher: chacha20-ietf
+      name: ⚠️ 当前剩余 12.2％
+      password: warning-node
+      port: 1
+      server: www.baidu.com
+      type: ss
+      udp: true
+    - cipher: chacha20-ietf
+      name: ⚠️ 官网：speedpie.org
+      password: warning-node
+      port: 1
+      server: www.baidu.com
+      type: ss
+      udp: true
+    - alterId: 0
+      cipher: auto
+      name: "\U0001F1ED\U0001F1F0 01 香港 BGP "
+      port: 5100
+      server: gtm-sg-jiy4j9qco02.timiddns.com
+      type: vmess
+      udp: true
+      uuid: 2c9d6c62-c560-3135-a75f-4085c1f18264
+    - alterId: 0
+      cipher: auto
+      name: "\U0001F1ED\U0001F1F0 02 香港 BGP"
+      port: 9111
+      server: gtm-sg-jiy4j9qco02.timiddns.com
+      type: vmess
+      udp: true
+      uuid: 2c9d6c62-c560-3135-a75f-4085c1f18264
+    - alterId: 0
+      cipher: auto
+      name: "\U0001F1ED\U0001F1F0 03 香港 BGP "
+      port: 5500
+      server: gtm-sg-jiy4j9qco02.timiddns.com
+      type: vmess
+      udp: true
+      uuid: 2c9d6c62-c560-3135-a75f-4085c1f18264
+    - alterId: 0
+      cipher: auto
+      name: "\U0001F1ED\U0001F1F0 04 香港 BGP"
+      port: 5502
+      server: gtm-sg-jiy4j9qco02.timiddns.com
+      type: vmess
+      udp: true
+      uuid: 2c9d6c62-c560-3135-a75f-4085c1f18264
+    - alterId: 0
+      cipher: auto
+      name: "\U0001F1ED\U0001F1F0 05 香港 HKT Home"
+      port: 20025
+      server: gtm-sg-jiy4j9qco02.timiddns.com
+      type: vmess
+      udp: true
+      uuid: 2c9d6c62-c560-3135-a75f-4085c1f18264
+    - alterId: 0
+      cipher: auto
+      name: "\U0001F1ED\U0001F1F0 06 香港 HKT Home"
+      port: 5501
+      server: gtm-sg-jiy4j9qco02.timiddns.com
+      type: vmess
+      udp: true
+      uuid: 2c9d6c62-c560-3135-a75f-4085c1f18264
+    - alterId: 0
+      cipher: auto
+      name: "\U0001F1F8\U0001F1EC 07 新加坡 BGP"
+      port: 4000
+      server: gtm-sg-jiy4j9qco02.timiddns.com
+      type: vmess
+      udp: true
+      uuid: 2c9d6c62-c560-3135-a75f-4085c1f18264
+    - alterId: 0
+      cipher: auto
+      name: "\U0001F1F8\U0001F1EC 08 新加坡 BGP"
+      port: 4100
+      server: gtm-sg-jiy4j9qco02.timiddns.com
+      type: vmess
+      udp: true
+      uuid: 2c9d6c62-c560-3135-a75f-4085c1f18264
+    - alterId: 0
+      cipher: auto
+      name: "\U0001F1F8\U0001F1EC 09 新加坡 BGP "
+      port: 4200
+      server: gtm-sg-jiy4j9qco02.timiddns.com
+      type: vmess
+      udp: true
+      uuid: 2c9d6c62-c560-3135-a75f-4085c1f18264
+    - alterId: 0
+      cipher: auto
+      name: "\U0001F1F9\U0001F1FC 10 台湾 BGP"
+      port: 3433
+      server: gtm-sg-jiy4j9qco02.timiddns.com
+      type: vmess
+      udp: true
+      uuid: 2c9d6c62-c560-3135-a75f-4085c1f18264
+    - alterId: 0
+      cipher: auto
+      name: "\U0001F1F9\U0001F1FC 11 台湾 Home"
+      port: 3344
+      server: gtm-sg-jiy4j9qco02.timiddns.com
+      type: vmess
+      udp: true
+      uuid: 2c9d6c62-c560-3135-a75f-4085c1f18264
+    - alterId: 0
+      cipher: auto
+      name: "\U0001F1EF\U0001F1F5 12 日本 BGP"
+      port: 20022
+      server: gtm-sg-jiy4j9qco02.timiddns.com
+      type: vmess
+      udp: true
+      uuid: 2c9d6c62-c560-3135-a75f-4085c1f18264
+    - alterId: 0
+      cipher: auto
+      name: "\U0001F1EF\U0001F1F5 13 日本 BGP "
+      port: 20023
+      server: gtm-sg-jiy4j9qco02.timiddns.com
+      type: vmess
+      udp: true
+      uuid: 2c9d6c62-c560-3135-a75f-4085c1f18264
+    - alterId: 0
+      cipher: auto
+      name: "\U0001F1FA\U0001F1F8 14 美国 BGP"
+      port: 7300
+      server: gtm-sg-jiy4j9qco02.timiddns.com
+      type: vmess
+      udp: true
+      uuid: 2c9d6c62-c560-3135-a75f-4085c1f18264
+    - alterId: 0
+      cipher: auto
+      name: "\U0001F1FA\U0001F1F8 15 美国 BGP"
+      port: 7301
+      server: gtm-sg-jiy4j9qco02.timiddns.com
+      type: vmess
+      udp: true
+      uuid: 2c9d6c62-c560-3135-a75f-4085c1f18264
+    - alterId: 0
+      cipher: auto
+      name: "\U0001F1F0\U0001F1F7 16 韩国 BGP"
+      port: 4342
+      server: gtm-sg-jiy4j9qco02.timiddns.com
+      type: vmess
+      udp: true
+      uuid: 2c9d6c62-c560-3135-a75f-4085c1f18264
+    - alterId: 0
+      cipher: auto
+      name: "\U0001F1E6\U0001F1FA 17 澳大利亚 Asia"
+      port: 5503
+      server: gtm-sg-jiy4j9qco02.timiddns.com
+      type: vmess
+      udp: true
+      uuid: 2c9d6c62-c560-3135-a75f-4085c1f18264
+    - alterId: 0
+      cipher: auto
+      name: "\U0001F1F2\U0001F1FE 18 马来西亚 Asia"
+      port: 5505
+      server: gtm-sg-jiy4j9qco02.timiddns.com
+      type: vmess
+      udp: true
+      uuid: 2c9d6c62-c560-3135-a75f-4085c1f18264
+    - alterId: 0
+      cipher: auto
+      name: "\U0001F1F9\U0001F1ED 19 泰国 ISP Asia"
+      port: 5504
+      server: gtm-sg-jiy4j9qco02.timiddns.com
+      type: vmess
+      udp: true
+      uuid: 2c9d6c62-c560-3135-a75f-4085c1f18264
+    - alterId: 0
+      cipher: auto
+      name: "\U0001F1FB\U0001F1F3 20 越南 ISP Asia"
+      port: 5506
+      server: gtm-sg-jiy4j9qco02.timiddns.com
+      type: vmess
+      udp: true
+      uuid: 2c9d6c62-c560-3135-a75f-4085c1f18264
+    - alterId: 0
+      cipher: auto
+      name: "\U0001F1EE\U0001F1E9 21 印尼 ISP Asia"
+      port: 5508
+      server: gtm-sg-jiy4j9qco02.timiddns.com
+      type: vmess
+      udp: true
+      uuid: 2c9d6c62-c560-3135-a75f-4085c1f18264
+    - alterId: 0
+      cipher: auto
+      name: "\U0001F1EE\U0001F1F3 22 印度  BGP Asia"
+      port: 20029
+      server: gtm-sg-jiy4j9qco02.timiddns.com
+      type: vmess
+      udp: true
+      uuid: 2c9d6c62-c560-3135-a75f-4085c1f18264
+    - alterId: 0
+      cipher: auto
+      name: "\U0001F1EC\U0001F1E7 23 英国  BGP "
+      port: 20030
+      server: gtm-sg-jiy4j9qco02.timiddns.com
+      type: vmess
+      udp: true
+      uuid: 2c9d6c62-c560-3135-a75f-4085c1f18264
+    - alterId: 0
+      cipher: auto
+      name: "\U0001F1E9\U0001F1EA 24 德国 BGP"
+      port: 41001
+      server: gtm-sg-jiy4j9qco02.timiddns.com
+      type: vmess
+      udp: true
+      uuid: 2c9d6c62-c560-3135-a75f-4085c1f18264
+    - alterId: 0
+      cipher: auto
+      name: "\U0001F1EB\U0001F1F7 25 法国  BGP"
+      port: 5507
+      server: gtm-sg-jiy4j9qco02.timiddns.com
+      type: vmess
+      udp: true
+      uuid: 2c9d6c62-c560-3135-a75f-4085c1f18264
+    - alterId: 0
+      cipher: auto
+      name: "\U0001F1F9\U0001F1F7 26 土耳其 Asia"
+      port: 5101
+      server: gtm-sg-jiy4j9qco02.timiddns.com
+      type: vmess
+      udp: true
+      uuid: 2c9d6c62-c560-3135-a75f-4085c1f18264
+    - alterId: 0
+      cipher: auto
+      name: "\U0001F1F3\U0001F1EC 27 尼日利亚 Africa"
+      port: 20028
+      server: gtm-sg-jiy4j9qco02.timiddns.com
+      type: vmess
+      udp: true
+      uuid: 2c9d6c62-c560-3135-a75f-4085c1f18264
+    - alterId: 0
+      cipher: auto
+      name: "\U0001F1E6\U0001F1F7 28 阿根廷 Americas"
+      port: 41000
+      server: gtm-sg-jiy4j9qco02.timiddns.com
+      type: vmess
+      udp: true
+      uuid: 2c9d6c62-c560-3135-a75f-4085c1f18264
+    - alterId: 0
+      cipher: auto
+      name: "\U0001F1F5\U0001F1F0 29 巴基斯坦 Asia"
+      port: 8003
+      server: gtm-sg-jiy4j9qco02.timiddns.com
+      type: vmess
+      udp: true
+      uuid: 2c9d6c62-c560-3135-a75f-4085c1f18264
+    - alterId: 0
+      cipher: auto
+      name: "\U0001F1ED\U0001F1F0 香港 备用 CDN 1"
+      network: ws
+      port: 443
+      server: fullback-1.timiddns.com
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 2c9d6c62-c560-3135-a75f-4085c1f18264
+      ws-headers:
+        Host: fullback-1.mlpsservice.cc
+      ws-opts:
+        headers:
+            Host: fullback-1.mlpsservice.cc
+        path: /debian-list
+      ws-path: /debian-list
+proxy-groups:
+    - name: "\U0001F680直接连接"
+      proxies:
+        - DIRECT
+      type: select
+    - interval: 86400
+      name: "\U0001F310自动选择"
+      proxies:
+        - "\U0001F1ED\U0001F1F0 01 香港 BGP "
+        - "\U0001F1ED\U0001F1F0 02 香港 BGP"
+        - "\U0001F1ED\U0001F1F0 03 香港 BGP "
+        - "\U0001F1ED\U0001F1F0 04 香港 BGP"
+        - "\U0001F1ED\U0001F1F0 05 香港 HKT Home"
+        - "\U0001F1ED\U0001F1F0 06 香港 HKT Home"
+        - "\U0001F1F8\U0001F1EC 07 新加坡 BGP"
+        - "\U0001F1F8\U0001F1EC 08 新加坡 BGP"
+        - "\U0001F1F8\U0001F1EC 09 新加坡 BGP "
+        - "\U0001F1F9\U0001F1FC 10 台湾 BGP"
+        - "\U0001F1F9\U0001F1FC 11 台湾 Home"
+        - "\U0001F1EF\U0001F1F5 12 日本 BGP"
+        - "\U0001F1EF\U0001F1F5 13 日本 BGP "
+        - "\U0001F1FA\U0001F1F8 14 美国 BGP"
+        - "\U0001F1FA\U0001F1F8 15 美国 BGP"
+        - "\U0001F1F0\U0001F1F7 16 韩国 BGP"
+        - "\U0001F1E6\U0001F1FA 17 澳大利亚 Asia"
+        - "\U0001F1F2\U0001F1FE 18 马来西亚 Asia"
+        - "\U0001F1F9\U0001F1ED 19 泰国 ISP Asia"
+        - "\U0001F1FB\U0001F1F3 20 越南 ISP Asia"
+        - "\U0001F1EE\U0001F1E9 21 印尼 ISP Asia"
+        - "\U0001F1EE\U0001F1F3 22 印度  BGP Asia"
+        - "\U0001F1EC\U0001F1E7 23 英国  BGP "
+        - "\U0001F1E9\U0001F1EA 24 德国 BGP"
+        - "\U0001F1EB\U0001F1F7 25 法国  BGP"
+        - "\U0001F1F9\U0001F1F7 26 土耳其 Asia"
+        - "\U0001F1F3\U0001F1EC 27 尼日利亚 Africa"
+        - "\U0001F1E6\U0001F1F7 28 阿根廷 Americas"
+        - "\U0001F1F5\U0001F1F0 29 巴基斯坦 Asia"
+        - "\U0001F1ED\U0001F1F0 香港 备用 CDN 1"
+      type: url-test
+      url: http://cp.cloudflare.com
+    - name: "\U0001F449手动选择"
+      proxies:
+        - "\U0001F310自动选择"
+        - "\U0001F680直接连接"
+        - 请看公告
+        - ⚠️ 流量剩余不足 30％
+        - ⚠️ 当前剩余 12.2％
+        - ⚠️ 官网：speedpie.org
+        - "\U0001F1ED\U0001F1F0 01 香港 BGP "
+        - "\U0001F1ED\U0001F1F0 02 香港 BGP"
+        - "\U0001F1ED\U0001F1F0 03 香港 BGP "
+        - "\U0001F1ED\U0001F1F0 04 香港 BGP"
+        - "\U0001F1ED\U0001F1F0 05 香港 HKT Home"
+        - "\U0001F1ED\U0001F1F0 06 香港 HKT Home"
+        - "\U0001F1F8\U0001F1EC 07 新加坡 BGP"
+        - "\U0001F1F8\U0001F1EC 08 新加坡 BGP"
+        - "\U0001F1F8\U0001F1EC 09 新加坡 BGP "
+        - "\U0001F1F9\U0001F1FC 10 台湾 BGP"
+        - "\U0001F1F9\U0001F1FC 11 台湾 Home"
+        - "\U0001F1EF\U0001F1F5 12 日本 BGP"
+        - "\U0001F1EF\U0001F1F5 13 日本 BGP "
+        - "\U0001F1FA\U0001F1F8 14 美国 BGP"
+        - "\U0001F1FA\U0001F1F8 15 美国 BGP"
+        - "\U0001F1F0\U0001F1F7 16 韩国 BGP"
+        - "\U0001F1E6\U0001F1FA 17 澳大利亚 Asia"
+        - "\U0001F1F2\U0001F1FE 18 马来西亚 Asia"
+        - "\U0001F1F9\U0001F1ED 19 泰国 ISP Asia"
+        - "\U0001F1FB\U0001F1F3 20 越南 ISP Asia"
+        - "\U0001F1EE\U0001F1E9 21 印尼 ISP Asia"
+        - "\U0001F1EE\U0001F1F3 22 印度  BGP Asia"
+        - "\U0001F1EC\U0001F1E7 23 英国  BGP "
+        - "\U0001F1E9\U0001F1EA 24 德国 BGP"
+        - "\U0001F1EB\U0001F1F7 25 法国  BGP"
+        - "\U0001F1F9\U0001F1F7 26 土耳其 Asia"
+        - "\U0001F1F3\U0001F1EC 27 尼日利亚 Africa"
+        - "\U0001F1E6\U0001F1F7 28 阿根廷 Americas"
+        - "\U0001F1F5\U0001F1F0 29 巴基斯坦 Asia"
+        - "\U0001F1ED\U0001F1F0 香港 备用 CDN 1"
+      type: select
+    - name: "\U0001F4F9Youtube"
+      proxies:
+        - "\U0001F449手动选择"
+        - "\U0001F1ED\U0001F1F0 01 香港 BGP "
+        - "\U0001F1ED\U0001F1F0 02 香港 BGP"
+        - "\U0001F1ED\U0001F1F0 03 香港 BGP "
+        - "\U0001F1ED\U0001F1F0 04 香港 BGP"
+        - "\U0001F1ED\U0001F1F0 05 香港 HKT Home"
+        - "\U0001F1ED\U0001F1F0 06 香港 HKT Home"
+        - "\U0001F1F8\U0001F1EC 07 新加坡 BGP"
+        - "\U0001F1F8\U0001F1EC 08 新加坡 BGP"
+        - "\U0001F1F8\U0001F1EC 09 新加坡 BGP "
+        - "\U0001F1F9\U0001F1FC 10 台湾 BGP"
+        - "\U0001F1F9\U0001F1FC 11 台湾 Home"
+        - "\U0001F1EF\U0001F1F5 12 日本 BGP"
+        - "\U0001F1EF\U0001F1F5 13 日本 BGP "
+        - "\U0001F1FA\U0001F1F8 14 美国 BGP"
+        - "\U0001F1FA\U0001F1F8 15 美国 BGP"
+        - "\U0001F1F0\U0001F1F7 16 韩国 BGP"
+        - "\U0001F1E6\U0001F1FA 17 澳大利亚 Asia"
+        - "\U0001F1F2\U0001F1FE 18 马来西亚 Asia"
+        - "\U0001F1F9\U0001F1ED 19 泰国 ISP Asia"
+        - "\U0001F1FB\U0001F1F3 20 越南 ISP Asia"
+        - "\U0001F1EE\U0001F1E9 21 印尼 ISP Asia"
+        - "\U0001F1EE\U0001F1F3 22 印度  BGP Asia"
+        - "\U0001F1EC\U0001F1E7 23 英国  BGP "
+        - "\U0001F1E9\U0001F1EA 24 德国 BGP"
+        - "\U0001F1EB\U0001F1F7 25 法国  BGP"
+        - "\U0001F1F9\U0001F1F7 26 土耳其 Asia"
+        - "\U0001F1F3\U0001F1EC 27 尼日利亚 Africa"
+        - "\U0001F1E6\U0001F1F7 28 阿根廷 Americas"
+        - "\U0001F1F5\U0001F1F0 29 巴基斯坦 Asia"
+        - "\U0001F1ED\U0001F1F0 香港 备用 CDN 1"
+      type: select
+    - name: ✈️Telegram
+      proxies:
+        - "\U0001F449手动选择"
+        - "\U0001F1ED\U0001F1F0 01 香港 BGP "
+        - "\U0001F1ED\U0001F1F0 02 香港 BGP"
+        - "\U0001F1ED\U0001F1F0 03 香港 BGP "
+        - "\U0001F1ED\U0001F1F0 04 香港 BGP"
+        - "\U0001F1ED\U0001F1F0 05 香港 HKT Home"
+        - "\U0001F1ED\U0001F1F0 06 香港 HKT Home"
+        - "\U0001F1F8\U0001F1EC 07 新加坡 BGP"
+        - "\U0001F1F8\U0001F1EC 08 新加坡 BGP"
+        - "\U0001F1F8\U0001F1EC 09 新加坡 BGP "
+        - "\U0001F1F9\U0001F1FC 10 台湾 BGP"
+        - "\U0001F1F9\U0001F1FC 11 台湾 Home"
+        - "\U0001F1EF\U0001F1F5 12 日本 BGP"
+        - "\U0001F1EF\U0001F1F5 13 日本 BGP "
+        - "\U0001F1FA\U0001F1F8 14 美国 BGP"
+        - "\U0001F1FA\U0001F1F8 15 美国 BGP"
+        - "\U0001F1F0\U0001F1F7 16 韩国 BGP"
+        - "\U0001F1E6\U0001F1FA 17 澳大利亚 Asia"
+        - "\U0001F1F2\U0001F1FE 18 马来西亚 Asia"
+        - "\U0001F1F9\U0001F1ED 19 泰国 ISP Asia"
+        - "\U0001F1FB\U0001F1F3 20 越南 ISP Asia"
+        - "\U0001F1EE\U0001F1E9 21 印尼 ISP Asia"
+        - "\U0001F1EE\U0001F1F3 22 印度  BGP Asia"
+        - "\U0001F1EC\U0001F1E7 23 英国  BGP "
+        - "\U0001F1E9\U0001F1EA 24 德国 BGP"
+        - "\U0001F1EB\U0001F1F7 25 法国  BGP"
+        - "\U0001F1F9\U0001F1F7 26 土耳其 Asia"
+        - "\U0001F1F3\U0001F1EC 27 尼日利亚 Africa"
+        - "\U0001F1E6\U0001F1F7 28 阿根廷 Americas"
+        - "\U0001F1F5\U0001F1F0 29 巴基斯坦 Asia"
+        - "\U0001F1ED\U0001F1F0 香港 备用 CDN 1"
+      type: select
+    - name: "\U0001F3AESteam"
+      proxies:
+        - "\U0001F680直接连接"
+        - "\U0001F449手动选择"
+      type: select
+    - name: "\U0001F3ACDisneyPlus"
+      proxies:
+        - "\U0001F449手动选择"
+        - "\U0001F1ED\U0001F1F0 01 香港 BGP "
+        - "\U0001F1ED\U0001F1F0 02 香港 BGP"
+        - "\U0001F1ED\U0001F1F0 03 香港 BGP "
+        - "\U0001F1ED\U0001F1F0 04 香港 BGP"
+        - "\U0001F1ED\U0001F1F0 05 香港 HKT Home"
+        - "\U0001F1ED\U0001F1F0 06 香港 HKT Home"
+        - "\U0001F1F8\U0001F1EC 07 新加坡 BGP"
+        - "\U0001F1F8\U0001F1EC 08 新加坡 BGP"
+        - "\U0001F1F8\U0001F1EC 09 新加坡 BGP "
+        - "\U0001F1F9\U0001F1FC 10 台湾 BGP"
+        - "\U0001F1F9\U0001F1FC 11 台湾 Home"
+        - "\U0001F1EF\U0001F1F5 12 日本 BGP"
+        - "\U0001F1EF\U0001F1F5 13 日本 BGP "
+        - "\U0001F1FA\U0001F1F8 14 美国 BGP"
+        - "\U0001F1FA\U0001F1F8 15 美国 BGP"
+        - "\U0001F1F0\U0001F1F7 16 韩国 BGP"
+        - "\U0001F1E6\U0001F1FA 17 澳大利亚 Asia"
+        - "\U0001F1F2\U0001F1FE 18 马来西亚 Asia"
+        - "\U0001F1F9\U0001F1ED 19 泰国 ISP Asia"
+        - "\U0001F1FB\U0001F1F3 20 越南 ISP Asia"
+        - "\U0001F1EE\U0001F1E9 21 印尼 ISP Asia"
+        - "\U0001F1EE\U0001F1F3 22 印度  BGP Asia"
+        - "\U0001F1EC\U0001F1E7 23 英国  BGP "
+        - "\U0001F1E9\U0001F1EA 24 德国 BGP"
+        - "\U0001F1EB\U0001F1F7 25 法国  BGP"
+        - "\U0001F1F9\U0001F1F7 26 土耳其 Asia"
+        - "\U0001F1F3\U0001F1EC 27 尼日利亚 Africa"
+        - "\U0001F1E6\U0001F1F7 28 阿根廷 Americas"
+        - "\U0001F1F5\U0001F1F0 29 巴基斯坦 Asia"
+        - "\U0001F1ED\U0001F1F0 香港 备用 CDN 1"
+      type: select
+    - name: "\U0001F530国外流量"
+      proxies:
+        - "\U0001F449手动选择"
+        - "\U0001F680直接连接"
+        - "\U0001F1ED\U0001F1F0 01 香港 BGP "
+        - "\U0001F1ED\U0001F1F0 02 香港 BGP"
+        - "\U0001F1ED\U0001F1F0 03 香港 BGP "
+        - "\U0001F1ED\U0001F1F0 04 香港 BGP"
+        - "\U0001F1ED\U0001F1F0 05 香港 HKT Home"
+        - "\U0001F1ED\U0001F1F0 06 香港 HKT Home"
+        - "\U0001F1F8\U0001F1EC 07 新加坡 BGP"
+        - "\U0001F1F8\U0001F1EC 08 新加坡 BGP"
+        - "\U0001F1F8\U0001F1EC 09 新加坡 BGP "
+        - "\U0001F1F9\U0001F1FC 10 台湾 BGP"
+        - "\U0001F1F9\U0001F1FC 11 台湾 Home"
+        - "\U0001F1EF\U0001F1F5 12 日本 BGP"
+        - "\U0001F1EF\U0001F1F5 13 日本 BGP "
+        - "\U0001F1FA\U0001F1F8 14 美国 BGP"
+        - "\U0001F1FA\U0001F1F8 15 美国 BGP"
+        - "\U0001F1F0\U0001F1F7 16 韩国 BGP"
+        - "\U0001F1E6\U0001F1FA 17 澳大利亚 Asia"
+        - "\U0001F1F2\U0001F1FE 18 马来西亚 Asia"
+        - "\U0001F1F9\U0001F1ED 19 泰国 ISP Asia"
+        - "\U0001F1FB\U0001F1F3 20 越南 ISP Asia"
+        - "\U0001F1EE\U0001F1E9 21 印尼 ISP Asia"
+        - "\U0001F1EE\U0001F1F3 22 印度  BGP Asia"
+        - "\U0001F1EC\U0001F1E7 23 英国  BGP "
+        - "\U0001F1E9\U0001F1EA 24 德国 BGP"
+        - "\U0001F1EB\U0001F1F7 25 法国  BGP"
+        - "\U0001F1F9\U0001F1F7 26 土耳其 Asia"
+        - "\U0001F1F3\U0001F1EC 27 尼日利亚 Africa"
+        - "\U0001F1E6\U0001F1F7 28 阿根廷 Americas"
+        - "\U0001F1F5\U0001F1F0 29 巴基斯坦 Asia"
+        - "\U0001F1ED\U0001F1F0 香港 备用 CDN 1"
+      type: select
+    - name: "\U0001F4ACOpenAi"
+      proxies:
+        - "\U0001F449手动选择"
+        - "\U0001F1ED\U0001F1F0 01 香港 BGP "
+        - "\U0001F1ED\U0001F1F0 02 香港 BGP"
+        - "\U0001F1ED\U0001F1F0 03 香港 BGP "
+        - "\U0001F1ED\U0001F1F0 04 香港 BGP"
+        - "\U0001F1ED\U0001F1F0 05 香港 HKT Home"
+        - "\U0001F1ED\U0001F1F0 06 香港 HKT Home"
+        - "\U0001F1F8\U0001F1EC 07 新加坡 BGP"
+        - "\U0001F1F8\U0001F1EC 08 新加坡 BGP"
+        - "\U0001F1F8\U0001F1EC 09 新加坡 BGP "
+        - "\U0001F1F9\U0001F1FC 10 台湾 BGP"
+        - "\U0001F1F9\U0001F1FC 11 台湾 Home"
+        - "\U0001F1EF\U0001F1F5 12 日本 BGP"
+        - "\U0001F1EF\U0001F1F5 13 日本 BGP "
+        - "\U0001F1FA\U0001F1F8 14 美国 BGP"
+        - "\U0001F1FA\U0001F1F8 15 美国 BGP"
+        - "\U0001F1F0\U0001F1F7 16 韩国 BGP"
+        - "\U0001F1E6\U0001F1FA 17 澳大利亚 Asia"
+        - "\U0001F1F2\U0001F1FE 18 马来西亚 Asia"
+        - "\U0001F1F9\U0001F1ED 19 泰国 ISP Asia"
+        - "\U0001F1FB\U0001F1F3 20 越南 ISP Asia"
+        - "\U0001F1EE\U0001F1E9 21 印尼 ISP Asia"
+        - "\U0001F1EE\U0001F1F3 22 印度  BGP Asia"
+        - "\U0001F1EC\U0001F1E7 23 英国  BGP "
+        - "\U0001F1E9\U0001F1EA 24 德国 BGP"
+        - "\U0001F1EB\U0001F1F7 25 法国  BGP"
+        - "\U0001F1F9\U0001F1F7 26 土耳其 Asia"
+        - "\U0001F1F3\U0001F1EC 27 尼日利亚 Africa"
+        - "\U0001F1E6\U0001F1F7 28 阿根廷 Americas"
+        - "\U0001F1F5\U0001F1F0 29 巴基斯坦 Asia"
+        - "\U0001F1ED\U0001F1F0 香港 备用 CDN 1"
+      type: select
+    - name: ⚓️其他流量
+      proxies:
+        - "\U0001F449手动选择"
+        - "\U0001F680直接连接"
+      type: select
+    - name: "\U0001F34E苹果服务"
+      proxies:
+        - "\U0001F680直接连接"
+        - "\U0001F449手动选择"
+      type: select
+    - name: "\U0001F3AC国外媒体"
+      proxies:
+        - "\U0001F449手动选择"
+        - "\U0001F1ED\U0001F1F0 01 香港 BGP "
+        - "\U0001F1ED\U0001F1F0 02 香港 BGP"
+        - "\U0001F1ED\U0001F1F0 03 香港 BGP "
+        - "\U0001F1ED\U0001F1F0 04 香港 BGP"
+        - "\U0001F1ED\U0001F1F0 05 香港 HKT Home"
+        - "\U0001F1ED\U0001F1F0 06 香港 HKT Home"
+        - "\U0001F1F8\U0001F1EC 07 新加坡 BGP"
+        - "\U0001F1F8\U0001F1EC 08 新加坡 BGP"
+        - "\U0001F1F8\U0001F1EC 09 新加坡 BGP "
+        - "\U0001F1F9\U0001F1FC 10 台湾 BGP"
+        - "\U0001F1F9\U0001F1FC 11 台湾 Home"
+        - "\U0001F1EF\U0001F1F5 12 日本 BGP"
+        - "\U0001F1EF\U0001F1F5 13 日本 BGP "
+        - "\U0001F1FA\U0001F1F8 14 美国 BGP"
+        - "\U0001F1FA\U0001F1F8 15 美国 BGP"
+        - "\U0001F1F0\U0001F1F7 16 韩国 BGP"
+        - "\U0001F1E6\U0001F1FA 17 澳大利亚 Asia"
+        - "\U0001F1F2\U0001F1FE 18 马来西亚 Asia"
+        - "\U0001F1F9\U0001F1ED 19 泰国 ISP Asia"
+        - "\U0001F1FB\U0001F1F3 20 越南 ISP Asia"
+        - "\U0001F1EE\U0001F1E9 21 印尼 ISP Asia"
+        - "\U0001F1EE\U0001F1F3 22 印度  BGP Asia"
+        - "\U0001F1EC\U0001F1E7 23 英国  BGP "
+        - "\U0001F1E9\U0001F1EA 24 德国 BGP"
+        - "\U0001F1EB\U0001F1F7 25 法国  BGP"
+        - "\U0001F1F9\U0001F1F7 26 土耳其 Asia"
+        - "\U0001F1F3\U0001F1EC 27 尼日利亚 Africa"
+        - "\U0001F1E6\U0001F1F7 28 阿根廷 Americas"
+        - "\U0001F1F5\U0001F1F0 29 巴基斯坦 Asia"
+        - "\U0001F1ED\U0001F1F0 香港 备用 CDN 1"
+      type: select
+    - name: "\U0001F9F0Linkedln"
+      proxies:
+        - "\U0001F680直接连接"
+        - "\U0001F449手动选择"
+      type: select
+    - name: "\U0001F3ACTWMedia"
+      proxies:
+        - "\U0001F1F9\U0001F1FC 10 台湾 BGP"
+        - "\U0001F1F9\U0001F1FC 11 台湾 Home"
+      type: select
+    - name: "\U0001F3ACNetflix"
+      proxies:
+        - "\U0001F449手动选择"
+        - "\U0001F1ED\U0001F1F0 01 香港 BGP "
+        - "\U0001F1ED\U0001F1F0 02 香港 BGP"
+        - "\U0001F1ED\U0001F1F0 03 香港 BGP "
+        - "\U0001F1ED\U0001F1F0 04 香港 BGP"
+        - "\U0001F1ED\U0001F1F0 05 香港 HKT Home"
+        - "\U0001F1ED\U0001F1F0 06 香港 HKT Home"
+        - "\U0001F1F8\U0001F1EC 07 新加坡 BGP"
+        - "\U0001F1F8\U0001F1EC 08 新加坡 BGP"
+        - "\U0001F1F8\U0001F1EC 09 新加坡 BGP "
+        - "\U0001F1F9\U0001F1FC 10 台湾 BGP"
+        - "\U0001F1F9\U0001F1FC 11 台湾 Home"
+        - "\U0001F1EF\U0001F1F5 12 日本 BGP"
+        - "\U0001F1EF\U0001F1F5 13 日本 BGP "
+        - "\U0001F1FA\U0001F1F8 14 美国 BGP"
+        - "\U0001F1FA\U0001F1F8 15 美国 BGP"
+        - "\U0001F1F0\U0001F1F7 16 韩国 BGP"
+        - "\U0001F1E6\U0001F1FA 17 澳大利亚 Asia"
+        - "\U0001F1F2\U0001F1FE 18 马来西亚 Asia"
+        - "\U0001F1F9\U0001F1ED 19 泰国 ISP Asia"
+        - "\U0001F1FB\U0001F1F3 20 越南 ISP Asia"
+        - "\U0001F1EE\U0001F1E9 21 印尼 ISP Asia"
+        - "\U0001F1EE\U0001F1F3 22 印度  BGP Asia"
+        - "\U0001F1EC\U0001F1E7 23 英国  BGP "
+        - "\U0001F1E9\U0001F1EA 24 德国 BGP"
+        - "\U0001F1EB\U0001F1F7 25 法国  BGP"
+        - "\U0001F1F9\U0001F1F7 26 土耳其 Asia"
+        - "\U0001F1F3\U0001F1EC 27 尼日利亚 Africa"
+        - "\U0001F1E6\U0001F1F7 28 阿根廷 Americas"
+        - "\U0001F1F5\U0001F1F0 29 巴基斯坦 Asia"
+        - "\U0001F1ED\U0001F1F0 香港 备用 CDN 1"
+      type: select
+    - name: "\U0001F3AC哔哩哔哩"
+      proxies:
+        - "\U0001F680直接连接"
+        - "\U0001F449手动选择"
+      type: select
+    - name: "\U0001F3AEEpic"
+      proxies:
+        - "\U0001F680直接连接"
+        - "\U0001F449手动选择"
+      type: select
+rules:
+    # Duolingo direct: main domains and all subdomains
+    - DOMAIN-SUFFIX,duolingo.com,DIRECT
+    - DOMAIN-SUFFIX,duolingo.cn,DIRECT
+    - DOMAIN-SUFFIX,smtp,DIRECT
+    - DOMAIN-KEYWORD,aria2,DIRECT
+    - DOMAIN-SUFFIX,amemv.com,DIRECT
+    - DOMAIN-SUFFIX,douyincdn.com,DIRECT
+    - DOMAIN-SUFFIX,douyinpic.com,DIRECT
+    - DOMAIN-SUFFIX,douyinstatic.com,DIRECT
+    - DOMAIN-SUFFIX,douyinvod.com,DIRECT
+    - DOMAIN-SUFFIX,idouyinvod.com,DIRECT
+    - DOMAIN-SUFFIX,iesdouyin.com,DIRECT
+    - DOMAIN-SUFFIX,ixigua.com,DIRECT
+    - DOMAIN-SUFFIX,ixiguavideo.com,DIRECT
+    - DOMAIN-SUFFIX,pstatp.com,DIRECT
+    - DOMAIN-SUFFIX,snssdk.com,DIRECT
+    - DOMAIN-SUFFIX,toutiao.com,DIRECT
+    - DOMAIN-SUFFIX,feiliao.com,DIRECT
+    - DOMAIN,lf3-static.bytednsdoc.com,DIRECT
+    - DOMAIN,v5-dy-o-abtest.zjcdn.com,DIRECT
+    - "DOMAIN-KEYWORD,steamusercontent,\U0001F3AESteam"
+    - "DOMAIN-KEYWORD,steamcontent,\U0001F3AESteam"
+    - "DOMAIN,steambroadcast.akamaized.net,\U0001F3AESteam"
+    - "DOMAIN,steamcdn-a.akamaihd.net,\U0001F3AESteam"
+    - "DOMAIN,steampipe.akamaized.net,\U0001F3AESteam"
+    - "DOMAIN-SUFFIX,steamserver.net,\U0001F3AESteam"
+    - "DOMAIN-SUFFIX,steamcontent.com,\U0001F3AESteam"
+    - "DOMAIN-SUFFIX,steamcontentcdn.com,\U0001F3AESteam"
+    - "DOMAIN-KEYWORD,openai,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,openai.com,\U0001F4ACOpenAi"
+    - "DOMAIN,browser-intake-datadoghq.com,\U0001F4ACOpenAi"
+    - "DOMAIN,cdn.usefathom.com,\U0001F4ACOpenAi"
+    - "DOMAIN,challenges.cloudflare.com,\U0001F4ACOpenAi"
+    - "DOMAIN,static.cloudflareinsights.com,\U0001F4ACOpenAi"
+    - "DOMAIN,chat.openai.com.cdn.cloudflare.net,\U0001F4ACOpenAi"
+    - "DOMAIN,openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net,\U0001F4ACOpenAi"
+    - "DOMAIN,openaicomproductionae4b.blob.core.windows.net,\U0001F4ACOpenAi"
+    - "DOMAIN,production-openaicom-storage.azureedge.net ,\U0001F4ACOpenAi"
+    - "DOMAIN,openaiapi-site.azureedge.net,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,ai.com,\U0001F4ACOpenAi"
+    - "DOMAIN,openaicom.imgix.net,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,algolia.net,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,api.statsig.com,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,auth0.com,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,chatgpt.com,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,chatgpt.livekit.cloud,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,client-api.arkoselabs.com,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,events.statsigapi.net,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,featuregates.org,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,host.livekit.cloud,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,identrust.com,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,intercom.io,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,intercomcdn.com,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,launchdarkly.com,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,oaistatic.com,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,oaiusercontent.com,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,observeit.net,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,segment.io,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,sentry.io,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,stripe.com,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,turn.livekit.cloud,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,chat.com,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,sora.com,\U0001F4ACOpenAi"
+    - "IP-CIDR,24.199.123.28/32,\U0001F4ACOpenAi,no-resolve"
+    - "IP-CIDR,64.23.132.171/32,\U0001F4ACOpenAi,no-resolve"
+    - "DOMAIN-KEYWORD,apple-relay,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,apple-relay.apple.com,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,apple-relay.cloudflare.com,\U0001F4ACOpenAi"
+    - "DOMAIN,gspe1-ssl.ls.apple.com,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,smoot.apple.com,\U0001F4ACOpenAi"
+    - "DOMAIN,guzzoni.apple.com,\U0001F4ACOpenAi"
+    - "DOMAIN,cp4.cloudflare.com,\U0001F4ACOpenAi"
+    - "DOMAIN-KEYWORD,colab,\U0001F4ACOpenAi"
+    - "DOMAIN-KEYWORD,developerprofiles,\U0001F4ACOpenAi"
+    - "DOMAIN-KEYWORD,generativelanguage,\U0001F4ACOpenAi"
+    - "DOMAIN,ai.google.dev,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,google.com,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,deepmind.com,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,deepmind.google,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,generativeai.google,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,gemini.google,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,jules.google,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,labs.google,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,geller-pa.googleapis.com,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,generativelanguage.googleapis.com,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,robinfrontend-pa.googleapis.com,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,aisandbox-pa.googleapis.com,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,notebooklm.google,\U0001F4ACOpenAi"
+    - "DOMAIN,notebooklm-pa.googleapis.com,\U0001F4ACOpenAi"
+    - "DOMAIN,notebooklm.googleapis.com,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,notebooklm.google.com,\U0001F4ACOpenAi"
+    - "DOMAIN,app-companion-430619.appspot.com,\U0001F4ACOpenAi"
+    - "DOMAIN,stitch.withgoogle.com,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,anthropic.com,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,claude.ai,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,claude.com,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,claudeusercontent.com,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,claudemcpclient.com,\U0001F4ACOpenAi"
+    - "DOMAIN,servd-anthropic-website.b-cdn.net,\U0001F4ACOpenAi"
+    - "IP-CIDR,160.79.104.0/23,\U0001F4ACOpenAi,no-resolve"
+    - "IP-CIDR6,2607:6bc0::/48,\U0001F4ACOpenAi,no-resolve"
+    - "DOMAIN,imagine.meta.com,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,meta.ai,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,grazie.ai,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,grazie.aws.intellij.net,\U0001F4ACOpenAi"
+    - "DOMAIN-KEYWORD,jetbrains.ai,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,x.ai,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,grok.com,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,featureassets.org,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,xai.chronosphere.io,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,firefly.adobe.com,\U0001F4ACOpenAi"
+    - "DOMAIN-SUFFIX,firefly.adobe.io,\U0001F4ACOpenAi"
+    - "DOMAIN-KEYWORD,opencode,\U0001F4ACOpenAi"
+    - "DOMAIN-KEYWORD,whatsapp,\U0001F530国外流量"
+    - "DOMAIN,graph.facebook.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,bintray.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,whatsapp.biz,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,whatsapp.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,whatsapp.net,\U0001F530国外流量"
+    - "IP-CIDR,158.85.224.160/27,\U0001F530国外流量 ,no-resolve"
+    - "IP-CIDR,158.85.46.128/27,\U0001F530国外流量 ,no-resolve"
+    - "IP-CIDR,158.85.5.192/27,\U0001F530国外流量 ,no-resolve"
+    - "IP-CIDR,173.192.222.160/27,\U0001F530国外流量 ,no-resolve"
+    - "IP-CIDR,173.192.231.32/27,\U0001F530国外流量 ,no-resolve"
+    - "IP-CIDR,18.194.0.0/15,\U0001F530国外流量 ,no-resolve"
+    - "IP-CIDR,184.173.128.0/17,\U0001F530国外流量 ,no-resolve"
+    - "IP-CIDR,208.43.122.128/27,\U0001F530国外流量 ,no-resolve"
+    - "IP-CIDR,34.224.0.0/12,\U0001F530国外流量 ,no-resolve"
+    - "IP-CIDR,50.22.198.204/30,\U0001F530国外流量 ,no-resolve"
+    - "IP-CIDR,54.242.0.0/15,\U0001F530国外流量 ,no-resolve"
+    - "DOMAIN-SUFFIX,ampproject.org,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,appspot.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,blogger.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,getoutline.org,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,gvt0.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,gvt1.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,gvt3.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,xn--ngstr-lra8j.com,\U0001F530国外流量"
+    - "DOMAIN-KEYWORD,google,\U0001F530国外流量"
+    - "DOMAIN-KEYWORD,blogspot,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,onedrive.live.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,xboxlive.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,cdninstagram.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,fb.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,fb.me,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,fbaddins.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,fbcdn.net,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,fbsbx.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,fbworkmail.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,instagram.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,m.me,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,messenger.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,oculus.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,oculuscdn.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,rocksdb.org,\U0001F530国外流量"
+    - "DOMAIN-KEYWORD,facebook,\U0001F530国外流量"
+    - "IP-CIDR,3.123.36.126/32,\U0001F530国外流量,no-resolve"
+    - "IP-CIDR,35.157.215.84/32,\U0001F530国外流量,no-resolve"
+    - "IP-CIDR,35.157.217.255/32,\U0001F530国外流量,no-resolve"
+    - "IP-CIDR,52.58.209.134/32,\U0001F530国外流量,no-resolve"
+    - "IP-CIDR,54.93.124.31/32,\U0001F530国外流量,no-resolve"
+    - "IP-CIDR,54.162.243.80/32,\U0001F530国外流量,no-resolve"
+    - "IP-CIDR,54.173.34.141/32,\U0001F530国外流量,no-resolve"
+    - "IP-CIDR,54.235.23.242/32,\U0001F530国外流量,no-resolve"
+    - "IP-CIDR,169.45.248.118/32,\U0001F530国外流量,no-resolve"
+    - "DOMAIN-SUFFIX,ads-twitter.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,cms-twdigitalassets.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,grok.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,periscope.tv,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,pscp.tv,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,t.co,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,tellapart.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,tweetdeck.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,twimg.co,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,twimg.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,twimg.org,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,twitpic.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,twitter.biz,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,twitter.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,twitter.jp,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,twittercommunity.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,twitterflightschool.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,twitterinc.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,twitteroauth.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,twitterstat.us,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,twtrdns.net,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,twttr.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,twttr.net,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,twvid.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,vine.co,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,x.com,\U0001F530国外流量"
+    - "DOMAIN-KEYWORD,twitter,\U0001F530国外流量"
+    - "IP-CIDR,192.133.76.0/22,\U0001F530国外流量,no-resolve"
+    - "IP-CIDR,199.59.148.0/22,\U0001F530国外流量,no-resolve"
+    - "IP-CIDR,199.96.56.0/21,\U0001F530国外流量,no-resolve"
+    - "IP-CIDR,202.160.128.0/22,\U0001F530国外流量,no-resolve"
+    - "IP-CIDR,209.237.192.0/19,\U0001F530国外流量,no-resolve"
+    - "IP-CIDR,69.195.160.0/19,\U0001F530国外流量,no-resolve"
+    - "DOMAIN-SUFFIX,line.me,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,line-apps.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,line-scdn.net,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,naver.jp,\U0001F530国外流量"
+    - "IP-CIDR,103.2.30.0/23,\U0001F530国外流量,no-resolve"
+    - "IP-CIDR,125.209.208.0/20,\U0001F530国外流量,no-resolve"
+    - "IP-CIDR,147.92.128.0/17,\U0001F530国外流量,no-resolve"
+    - "IP-CIDR,203.104.144.0/21,\U0001F530国外流量,no-resolve"
+    - "DOMAIN-SUFFIX,steampowered.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,steamcommunity.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,steam-chat.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,steamgames.com,\U0001F530国外流量"
+    - "DOMAIN,steamcommunity-a.akamaihd.net,\U0001F530国外流量"
+    - "DOMAIN,steamstore-a.akamaihd.net,\U0001F530国外流量"
+    - "DOMAIN,steamusercontent-a.akamaihd.net,\U0001F530国外流量"
+    - "DOMAIN,steamuserimages-a.akamaihd.net,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,fanatical.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,humblebundle.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,playartifact.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,steamstat.us,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,steamstatic.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,underlords.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,valvesoftware.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,4shared.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,520cc.cc,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,881903.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,9cache.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,9gag.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,abc.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,abc.net.au,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,abebooks.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,amazon.co.jp,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,apigee.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,apk-dl.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,apkfind.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,apkmirror.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,apkmonk.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,apkpure.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,aptoide.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,archive.is,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,archive.org,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,arte.tv,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,artstation.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,arukas.io,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,ask.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,avg.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,avgle.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,badoo.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,bandwagonhost.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,behance.net,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,bibox.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,biggo.com.tw,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,binance.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,bitcointalk.org,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,bitfinex.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,bitmex.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,bit-z.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,bloglovin.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,bloomberg.cn,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,bloomberg.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,blubrry.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,book.com.tw,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,booklive.jp,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,books.com.tw,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,boslife.net,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,box.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,businessinsider.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,bwh1.net,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,castbox.fm,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,cbc.ca,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,cdw.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,change.org,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,channelnewsasia.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,ck101.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,clarionproject.org,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,clyp.it,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,cna.com.tw,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,comparitech.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,conoha.jp,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,crucial.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,cts.com.tw,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,cw.com.tw,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,cyberctm.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,dailyview.tw,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,daum.net,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,daumcdn.net,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,dcard.tw,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,deepdiscount.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,depositphotos.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,deviantart.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,disconnect.me,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,discordapp.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,discordapp.net,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,disqus.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,dlercloud.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,dns2go.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,dowjones.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,dropbox.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,dropboxusercontent.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,duckduckgo.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,dw.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,dynu.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,earthcam.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,ebookservice.tw,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,economist.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,edgecastcdn.net,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,edu,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,elpais.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,enanyang.my,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,encyclopedia.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,esoir.be,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,etherscan.io,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,euronews.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,evozi.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,feedly.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,firech.at,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,flickr.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,flitto.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,foreignpolicy.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,freebrowser.org,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,freewechat.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,freeweibo.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,friday.tw,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,ftchinese.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,ftimg.net,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,gate.io,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,getlantern.org,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,getsync.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,globalvoices.org,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,goo.ne.jp,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,goodreads.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,gov,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,gov.tw,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,greatfire.org,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,gumroad.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,hbg.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,heroku.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,hightail.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,hk01.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,hkbf.org,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,hkbookcity.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,hkej.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,hket.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,hkgolden.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,hootsuite.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,hudson.org,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,hyread.com.tw,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,ibtimes.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,i-cable.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,icij.org,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,icoco.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,imgur.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,initiummall.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,insecam.org,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,ipfs.io,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,issuu.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,istockphoto.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,japantimes.co.jp,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,jiji.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,jinx.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,jkforum.net,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,joinmastodon.org,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,justmysocks.net,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,justpaste.it,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,kakao.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,kakaocorp.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,kik.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,kobo.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,kobobooks.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,kodingen.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,lemonde.fr,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,lepoint.fr,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,lihkg.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,listennotes.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,logmein.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,mail.ru,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,mailchimp.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,marc.info,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,matters.news,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,maying.co,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,medium.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,mega.nz,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,mil,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,mingpao.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,mobile01.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,myspace.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,myspacecdn.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,nanyang.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,naver.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,neowin.net,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,newstapa.org,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,nexitally.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,nhk.or.jp,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,nii.ac.jp,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,nikkei.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,nofile.io,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,nrk.no,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,nyt.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,nytchina.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,nytcn.me,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,nytco.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,nytimes.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,nytimg.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,nytlog.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,nytstyle.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,ok.ru,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,okex.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,on.cc,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,orientaldaily.com.my,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,overcast.fm,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,paltalk.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,pao-pao.net,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,parsevideo.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,pbxes.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,pcdvd.com.tw,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,pchome.com.tw,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,pcloud.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,picacomic.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,pinimg.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,pixiv.net,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,player.fm,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,plurk.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,po18.tw,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,potato.im,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,potatso.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,prism-break.org,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,proxifier.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,pt.im,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,pts.org.tw,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,pubu.com.tw,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,pubu.tw,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,pureapk.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,quora.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,quoracdn.net,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,rakuten.co.jp,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,readingtimes.com.tw,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,readmoo.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,redbubble.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,reddit.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,redditmedia.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,resilio.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,reuters.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,reutersmedia.net,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,rfi.fr,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,rixcloud.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,roadshow.hk,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,scmp.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,scribd.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,seatguru.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,shadowsocks.org,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,shopee.tw,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,slideshare.net,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,softfamous.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,ssrcloud.org,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,startpage.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,steemit.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,steemitwallet.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,t66y.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,tapatalk.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,teco-hk.org,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,teco-mo.org,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,teddysun.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,textnow.me,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,theguardian.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,theinitium.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,thetvdb.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,tineye.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,torproject.org,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,tumblr.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,turbobit.net,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,tutanota.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,tvboxnow.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,udn.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,unseen.is,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,upmedia.mg,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,uptodown.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,urbandictionary.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,uwants.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,v2ray.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,viber.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,voachinese.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,voanews.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,voxer.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,vzw.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,w3schools.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,washingtonpost.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,wattpad.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,whoer.net,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,wikimapia.org,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,wikipedia.org,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,wikiquote.org,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,wikiwand.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,winudf.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,wire.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,wordpress.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,workflow.is,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,worldcat.org,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,wsj.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,wsj.net,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,xhamster.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,xn--90wwvt03e.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,xn--i2ru8q2qg.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,xnxx.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,xvideos.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,yahoo.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,yandex.ru,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,ycombinator.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,yesasia.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,yes-news.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,yomiuri.co.jp,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,you-get.org,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,zaobao.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,zb.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,zello.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,zeronet.io,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,zoom.us,\U0001F530国外流量"
+    - "DOMAIN-KEYWORD,github,\U0001F530国外流量"
+    - "DOMAIN-KEYWORD,jav,\U0001F530国外流量"
+    - "DOMAIN-KEYWORD,pinterest,\U0001F530国外流量"
+    - "DOMAIN-KEYWORD,porn,\U0001F530国外流量"
+    - "DOMAIN-KEYWORD,wikileaks,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,wikimedia.org,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,apartmentratings.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,apartments.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,bankmobilevibe.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,bing.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,booktopia.com.au,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,cccat.io,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,centauro.com.br,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,clearsurance.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,costco.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,depositphotos.cn,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,dish.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,esurance.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,extmatrix.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,fastpic.ru,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,flipboard.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,fnac.be,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,fnac.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,funkyimg.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,gettyimages.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,here.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,jcpenney.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,mailfence.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,nationwide.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,nexon.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,nordstrom.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,nordstromimage.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,nordstromrack.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,superpages.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,target.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,thinkgeek.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,tracfone.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,unity3d.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,uploader.jp,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,vk.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,vsco.co,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,xfinity.com,\U0001F530国外流量"
+    - "DOMAIN,testflight.apple.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,appsto.re,\U0001F530国外流量"
+    - "DOMAIN,books.itunes.apple.com,\U0001F530国外流量"
+    - "DOMAIN,apps.apple.com,\U0001F530国外流量"
+    - "DOMAIN,itunes.apple.com,\U0001F530国外流量"
+    - "DOMAIN,lookup-api.apple.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,abc.xyz,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,android.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,androidify.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,dialogflow.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,autodraw.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,capitalg.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,certificate-transparency.org,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,chrome.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,chromeexperiments.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,chromestatus.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,chromium.org,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,creativelab5.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,debug.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,firebaseio.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,getmdl.io,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,ggpht.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,gmail.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,gmodules.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,godoc.org,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,golang.org,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,gstatic.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,gv.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,gwtproject.org,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,itasoftware.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,madewithcode.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,material.io,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,polymer-project.org,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,admin.recaptcha.net,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,recaptcha.net,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,shattered.io,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,synergyse.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,tensorflow.org,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,tfhub.dev,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,tiltbrush.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,waveprotocol.org,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,waymo.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,webmproject.org,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,webrtc.org,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,whatbrowser.org,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,widevine.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,x.company,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,1drv.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,1drv.ms,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,blob.core.windows.net,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,livefilestore.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,onedrive.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,storage.live.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,storage.msn.com,\U0001F530国外流量"
+    - "DOMAIN,oneclient.sfx.ms,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,0rz.tw,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,4bluestones.biz,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,9bis.net,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,allconnected.co,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,aol.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,bcc.com.tw,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,bit.ly,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,bitshare.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,blog.jp,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,blogimg.jp,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,blogtd.org,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,broadcast.co.nz,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,camfrog.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,cfos.de,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,citypopulation.de,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,cloudfront.net,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,ctitv.com.tw,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,cuhk.edu.hk,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,cusu.hk,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,discord.gg,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,discuss.com.hk,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,dropboxapi.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,edditstatic.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,flickriver.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,focustaiwan.tw,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,free.fr,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,gigacircle.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,hk-pub.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,hosting.co.uk,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,hwcdn.net,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,ifixit.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,iphone4hongkong.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,iphonetaiwan.org,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,iptvbin.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,linksalpha.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,manyvids.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,myactimes.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,newsblur.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,now.im,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,redditlist.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,s3.amazonaws.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,signal.org,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,smartmailcloud.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,sparknotes.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,streetvoice.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,supertop.co,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,tv.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,typepad.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,udnbkk.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,urbanairship.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,whispersystems.org,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,wikia.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,wn.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,wolframalpha.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,x-art.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,yimg.com,\U0001F530国外流量"
+    - "DOMAIN,api.githubcopilot.com,\U0001F530国外流量"
+    - "DOMAIN,copilot-proxy.githubusercontent.com,\U0001F530国外流量"
+    - "DOMAIN,copilot.microsoft.com,\U0001F530国外流量"
+    - "DOMAIN,sydney.bing.com,\U0001F530国外流量"
+    - "DOMAIN,www.bing.com,\U0001F530国外流量"
+    - "DOMAIN-KEYWORD,mcc234,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,giffgaff.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,entsrv-uk.vodafone.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,vuk-gto.prod.ondemandconnectivity.com,\U0001F530国外流量"
+    - "DOMAIN-SUFFIX,ct.ee.co.uk,\U0001F530国外流量"
+    - "DOMAIN,vfgb.idemia.io,\U0001F530国外流量"
+    - "IP-CIDR,88.82.0.0/19,\U0001F530国外流量,no-resolve"
+    - "IP-CIDR,148.252.160.0/19,\U0001F530国外流量,no-resolve"
+    - "IP-CIDR,148.252.160.0/19,\U0001F530国外流量,no-resolve"
+    - "IP-CIDR,46.68.0.0/17,\U0001F530国外流量,no-resolve"
+    - "IP-CIDR,87.194.0.0/16,\U0001F530国外流量,no-resolve"
+    - "IP-CIDR,31.94.0.0/16,\U0001F530国外流量,no-resolve"
+    - DOMAIN-SUFFIX,t.me,✈️Telegram
+    - DOMAIN-SUFFIX,tdesktop.com,✈️Telegram
+    - DOMAIN-SUFFIX,telegra.ph,✈️Telegram
+    - DOMAIN-SUFFIX,telegram.me,✈️Telegram
+    - DOMAIN-SUFFIX,telegram.org,✈️Telegram
+    - IP-CIDR,91.108.4.0/22,✈️Telegram,no-resolve
+    - IP-CIDR,91.108.8.0/22,✈️Telegram,no-resolve
+    - IP-CIDR,91.108.12.0/22,✈️Telegram,no-resolve
+    - IP-CIDR,91.108.16.0/22,✈️Telegram,no-resolve
+    - IP-CIDR,91.108.56.0/22,✈️Telegram,no-resolve
+    - IP-CIDR,149.154.160.0/20,✈️Telegram,no-resolve
+    - IP-CIDR6,2001:b28:f23d::/48,✈️Telegram,no-resolve
+    - IP-CIDR6,2001:b28:f23f::/48,✈️Telegram,no-resolve
+    - IP-CIDR6,2001:67c:4e8::/48,✈️Telegram,no-resolve
+    - "DOMAIN-KEYWORD,youtube,\U0001F4F9Youtube"
+    - "DOMAIN,youtubei.googleapis.com,\U0001F4F9Youtube"
+    - "DOMAIN,yt3.ggpht.com,\U0001F4F9Youtube"
+    - "DOMAIN-SUFFIX,googlevideo.com,\U0001F4F9Youtube"
+    - "DOMAIN-SUFFIX,gvt2.com,\U0001F4F9Youtube"
+    - "DOMAIN-SUFFIX,withyoutube.com,\U0001F4F9Youtube"
+    - "DOMAIN-SUFFIX,youtu.be,\U0001F4F9Youtube"
+    - "DOMAIN-SUFFIX,youtube-nocookie.com,\U0001F4F9Youtube"
+    - "DOMAIN-SUFFIX,youtube.com,\U0001F4F9Youtube"
+    - "DOMAIN-SUFFIX,youtubeeducation.com,\U0001F4F9Youtube"
+    - "DOMAIN-SUFFIX,youtubegaming.com,\U0001F4F9Youtube"
+    - "DOMAIN-SUFFIX,youtubekids.com,\U0001F4F9Youtube"
+    - "DOMAIN-SUFFIX,yt.be,\U0001F4F9Youtube"
+    - "DOMAIN-SUFFIX,ytimg.com,\U0001F4F9Youtube"
+    - "DOMAIN,music.youtube.com,\U0001F4F9Youtube"
+    - "DOMAIN-KEYWORD,apiproxy-device-prod-nlb-,\U0001F3ACNetflix"
+    - "DOMAIN-KEYWORD,dualstack.apiproxy-,\U0001F3ACNetflix"
+    - "DOMAIN-KEYWORD,netflixdnstest,\U0001F3ACNetflix"
+    - "DOMAIN,netflix.com.edgesuite.net,\U0001F3ACNetflix"
+    - "DOMAIN-SUFFIX,fast.com,\U0001F3ACNetflix"
+    - "DOMAIN-SUFFIX,netflix.com,\U0001F3ACNetflix"
+    - "DOMAIN-SUFFIX,netflix.net,\U0001F3ACNetflix"
+    - "DOMAIN-SUFFIX,netflixdnstest0.com,\U0001F3ACNetflix"
+    - "DOMAIN-SUFFIX,netflixdnstest1.com,\U0001F3ACNetflix"
+    - "DOMAIN-SUFFIX,netflixdnstest2.com,\U0001F3ACNetflix"
+    - "DOMAIN-SUFFIX,netflixdnstest3.com,\U0001F3ACNetflix"
+    - "DOMAIN-SUFFIX,netflixdnstest4.com,\U0001F3ACNetflix"
+    - "DOMAIN-SUFFIX,netflixdnstest5.com,\U0001F3ACNetflix"
+    - "DOMAIN-SUFFIX,netflixdnstest6.com,\U0001F3ACNetflix"
+    - "DOMAIN-SUFFIX,netflixdnstest7.com,\U0001F3ACNetflix"
+    - "DOMAIN-SUFFIX,netflixdnstest8.com,\U0001F3ACNetflix"
+    - "DOMAIN-SUFFIX,netflixdnstest9.com,\U0001F3ACNetflix"
+    - "DOMAIN-SUFFIX,nflxext.com,\U0001F3ACNetflix"
+    - "DOMAIN-SUFFIX,nflximg.com,\U0001F3ACNetflix"
+    - "DOMAIN-SUFFIX,nflximg.net,\U0001F3ACNetflix"
+    - "DOMAIN-SUFFIX,nflxso.net,\U0001F3ACNetflix"
+    - "DOMAIN-SUFFIX,nflxvideo.net,\U0001F3ACNetflix"
+    - "IP-CIDR,8.41.4.0/24,\U0001F3ACNetflix,no-resolve"
+    - "IP-CIDR,23.246.0.0/18,\U0001F3ACNetflix,no-resolve"
+    - "IP-CIDR,37.77.184.0/21,\U0001F3ACNetflix,no-resolve"
+    - "IP-CIDR,38.72.126.0/24,\U0001F3ACNetflix,no-resolve"
+    - "IP-CIDR,45.57.0.0/17,\U0001F3ACNetflix,no-resolve"
+    - "IP-CIDR,64.120.128.0/17,\U0001F3ACNetflix,no-resolve"
+    - "IP-CIDR,66.197.128.0/17,\U0001F3ACNetflix,no-resolve"
+    - "IP-CIDR,69.53.224.0/19,\U0001F3ACNetflix,no-resolve"
+    - "IP-CIDR,103.87.204.0/22,\U0001F3ACNetflix,no-resolve"
+    - "IP-CIDR,108.175.32.0/20,\U0001F3ACNetflix,no-resolve"
+    - "IP-CIDR,185.2.220.0/22,\U0001F3ACNetflix,no-resolve"
+    - "IP-CIDR,185.9.188.0/22,\U0001F3ACNetflix,no-resolve"
+    - "IP-CIDR,192.173.64.0/18,\U0001F3ACNetflix,no-resolve"
+    - "IP-CIDR,198.38.96.0/19,\U0001F3ACNetflix,no-resolve"
+    - "IP-CIDR,198.45.48.0/20,\U0001F3ACNetflix,no-resolve"
+    - "IP-CIDR,207.45.72.0/22,\U0001F3ACNetflix,no-resolve"
+    - "IP-CIDR,208.75.76.0/22,\U0001F3ACNetflix,no-resolve"
+    - "PROCESS-NAME,com.netflix.mediaclient,\U0001F3ACNetflix"
+    - "DOMAIN,cdn.registerdisney.go.com,\U0001F3ACDisneyPlus"
+    - "DOMAIN-SUFFIX,adobedtm.com,\U0001F3ACDisneyPlus"
+    - "DOMAIN-SUFFIX,bam.nr-data.net,\U0001F3ACDisneyPlus"
+    - "DOMAIN-SUFFIX,bamgrid.com,\U0001F3ACDisneyPlus"
+    - "DOMAIN-SUFFIX,braze.com,\U0001F3ACDisneyPlus"
+    - "DOMAIN-SUFFIX,cdn.optimizely.com,\U0001F3ACDisneyPlus"
+    - "DOMAIN-SUFFIX,cdn.registerdisney.go.com,\U0001F3ACDisneyPlus"
+    - "DOMAIN-SUFFIX,cws.conviva.com,\U0001F3ACDisneyPlus"
+    - "DOMAIN-SUFFIX,d9.flashtalking.com,\U0001F3ACDisneyPlus"
+    - "DOMAIN-SUFFIX,disney-plus.net,\U0001F3ACDisneyPlus"
+    - "DOMAIN-SUFFIX,disney-portal.my.onetrust.com,\U0001F3ACDisneyPlus"
+    - "DOMAIN-SUFFIX,disney.demdex.net,\U0001F3ACDisneyPlus"
+    - "DOMAIN-SUFFIX,disney.my.sentry.io,\U0001F3ACDisneyPlus"
+    - "DOMAIN-SUFFIX,disneyplus.bn5x.net,\U0001F3ACDisneyPlus"
+    - "DOMAIN-SUFFIX,disneyplus.com,\U0001F3ACDisneyPlus"
+    - "DOMAIN-SUFFIX,disneyplus.com.ssl.sc.omtrdc.net,\U0001F3ACDisneyPlus"
+    - "DOMAIN-SUFFIX,disneystreaming.com,\U0001F3ACDisneyPlus"
+    - "DOMAIN-SUFFIX,dssott.com,\U0001F3ACDisneyPlus"
+    - "DOMAIN-SUFFIX,execute-api.us-east-1.amazonaws.com,\U0001F3ACDisneyPlus"
+    - "DOMAIN-SUFFIX,js-agent.newrelic.com,\U0001F3ACDisneyPlus"
+    - "PROCESS-NAME,com.disney.datg.videoplatforms.android.abc,\U0001F3ACDisneyPlus"
+    - "PROCESS-NAME,com.disney.disneyplus,\U0001F3ACDisneyPlus"
+    - "DOMAIN,bahamut.akamaized.net,\U0001F3ACTWMedia"
+    - "DOMAIN,gamer-cds.cdn.hinet.net,\U0001F3ACTWMedia"
+    - "DOMAIN,gamer2-cds.cdn.hinet.net,\U0001F3ACTWMedia"
+    - "DOMAIN-SUFFIX,bahamut.com.tw,\U0001F3ACTWMedia"
+    - "DOMAIN-SUFFIX,gamer.com.tw,\U0001F3ACTWMedia"
+    - "DOMAIN,kktv-theater.kk.stream,\U0001F3ACTWMedia"
+    - "DOMAIN,theater-kktv.cdn.hinet.net,\U0001F3ACTWMedia"
+    - "DOMAIN-SUFFIX,kktv.com.tw,\U0001F3ACTWMedia"
+    - "DOMAIN-SUFFIX,kktv.me,\U0001F3ACTWMedia"
+    - "DOMAIN,litvfreemobile-hichannel.cdn.hinet.net,\U0001F3ACTWMedia"
+    - "DOMAIN-SUFFIX,litv.tv,\U0001F3ACTWMedia"
+    - "DOMAIN,d3c7rimkq79yfu.cloudfront.net,\U0001F3ACTWMedia"
+    - "DOMAIN-SUFFIX,d3c7rimkq79yfu.cloudfront.net,\U0001F3ACTWMedia"
+    - "DOMAIN-SUFFIX,linetv.tw,\U0001F3ACTWMedia"
+    - "DOMAIN-SUFFIX,profile.line-scdn.net,\U0001F3ACTWMedia"
+    - "DOMAIN-SUFFIX,kfs.io,\U0001F3ACTWMedia"
+    - "DOMAIN-SUFFIX,kkbox.com,\U0001F3ACTWMedia"
+    - "DOMAIN-SUFFIX,kkbox.com.tw,\U0001F3ACTWMedia"
+    - "DOMAIN,hamifans.emome.net,\U0001F3ACTWMedia"
+    - "DOMAIN-SUFFIX,skyking.com.tw,\U0001F3ACTWMedia"
+    - "DOMAIN-SUFFIX,dailymotion.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,vimeo.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,videopress.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,livestream.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,ustream.tv,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,edgedatg.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,go.com,\U0001F3AC国外媒体"
+    - "DOMAIN-KEYWORD,abematv.akamaized.net,\U0001F3AC国外媒体"
+    - "DOMAIN,api-abematv.bucketeer.jp,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,abema-tv.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,abema.io,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,abema.tv,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,ameba.jp,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,hayabusa.io,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,hayabusa.media,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,c4assets.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,channel4.com,\U0001F3AC国外媒体"
+    - "DOMAIN-KEYWORD,avoddashs,\U0001F3AC国外媒体"
+    - "DOMAIN,atv-ps.amazon.com,\U0001F3AC国外媒体"
+    - "DOMAIN,avodmp4s3ww-a.akamaihd.net,\U0001F3AC国外媒体"
+    - "DOMAIN,d1v5ir2lpwr8os.cloudfront.net,\U0001F3AC国外媒体"
+    - "DOMAIN,d1xfray82862hr.cloudfront.net,\U0001F3AC国外媒体"
+    - "DOMAIN,d22qjgkvxw22r6.cloudfront.net,\U0001F3AC国外媒体"
+    - "DOMAIN,d25xi40x97liuc.cloudfront.net,\U0001F3AC国外媒体"
+    - "DOMAIN,d27xxe7juh1us6.cloudfront.net,\U0001F3AC国外媒体"
+    - "DOMAIN,d3196yreox78o9.cloudfront.net,\U0001F3AC国外媒体"
+    - "DOMAIN,dmqdd6hw24ucf.cloudfront.net,\U0001F3AC国外媒体"
+    - "DOMAIN,ktpx.amazon.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,aboutamazon.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,aiv-cdn.net,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,aiv-delivery.net,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,amazon.jobs,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,amazonuniversity.jobs,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,amazonvideo.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,media-amazon.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,pv-cdn.net,\U0001F3AC国外媒体"
+    - "DOMAIN,np-edge.itunes.apple.com,\U0001F3AC国外媒体"
+    - "DOMAIN,play-edge.itunes.apple.com,\U0001F3AC国外媒体"
+    - "DOMAIN,hls-amt.itunes.apple.com,\U0001F3AC国外媒体"
+    - "DOMAIN,hls.itunes.apple.com,\U0001F3AC国外媒体"
+    - "DOMAIN,tv.applemusic.com,\U0001F3AC国外媒体"
+    - "DOMAIN,uts-api.itunes.apple.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,videos.apple.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,tv.apple.com,\U0001F3AC国外媒体"
+    - "PROCESS-NAME,TV,\U0001F3AC国外媒体"
+    - "DOMAIN-KEYWORD,bbcfmt,\U0001F3AC国外媒体"
+    - "DOMAIN-KEYWORD,uk-live,\U0001F3AC国外媒体"
+    - "DOMAIN,aod-dash-uk-live.akamaized.net,\U0001F3AC国外媒体"
+    - "DOMAIN,aod-hls-uk-live.akamaized.net,\U0001F3AC国外媒体"
+    - "DOMAIN,vod-dash-uk-live.akamaized.net,\U0001F3AC国外媒体"
+    - "DOMAIN,vod-thumb-uk-live.akamaized.net,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,bbc.co,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,bbc.co.uk,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,bbc.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,bbc.net.uk,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,bbcfmt.hs.llnwd.net,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,bbci.co,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,bbci.co.uk,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,bidi.net.uk,\U0001F3AC国外媒体"
+    - "DOMAIN-KEYWORD,voddazn,\U0001F3AC国外媒体"
+    - "DOMAIN,d151l6v8er5bdm.cloudfront.net,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,d151l6v8er5bdm.cloudfront.net,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,d1sgwhnao7452x.cloudfront.net,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,dazn-api.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,dazn.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,dazndn.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,dcblivedazn.akamaized.net,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,indazn.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,indaznlab.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,sentry.io,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,deezer.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,dzcdn.net,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,disco-api.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,discovery.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,uplynk.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,crackle.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,nbc.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,fxnetworks.com,\U0001F3AC国外媒体"
+    - "DOMAIN,bcbolt446c5271-a.akamaihd.net,\U0001F3AC国外媒体"
+    - "DOMAIN,content.jwplatform.com,\U0001F3AC国外媒体"
+    - "DOMAIN,edge.api.brightcove.com,\U0001F3AC国外媒体"
+    - "DOMAIN,videos-f.jwpsrv.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,encoretvb.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,fox.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,foxdcg.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,5itv.tv,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,dnvod.tv,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,jiehua.tv,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,ocnttv.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,cws-hulu.conviva.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,hulu.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,hulu.hb.omtrdc.net,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,hulu.sc.omtrdc.net,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,huluad.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,huluim.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,hulustream.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,happyon.jp,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,hjholdings.jp,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,hulu.jp,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,prod.hjholdings.tv,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,streaks.jp,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,yb.uncn.jp,\U0001F3AC国外媒体"
+    - "DOMAIN,itvpnpmobile-a.akamaihd.net,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,itv.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,itvstatic.com,\U0001F3AC国外媒体"
+    - "DOMAIN-KEYWORD,jooxweb-api,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,joox.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,dmm.co.jp,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,dmm.com,\U0001F3AC国外媒体"
+    - "DOMAIN-KEYWORD,japonx,\U0001F3AC国外媒体"
+    - "DOMAIN-KEYWORD,japronx,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,japonx.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,japonx.net,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,japonx.tv,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,japonx.vip,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,japronx.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,japronx.net,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,japronx.tv,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,japronx.vip,\U0001F3AC国外媒体"
+    - "DOMAIN,d349g9zuie06uo.cloudfront.net,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,channel5.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,my5.tv,\U0001F3AC国外媒体"
+    - "DOMAIN-KEYWORD,nowtv100,\U0001F3AC国外媒体"
+    - "DOMAIN-KEYWORD,rthklive,\U0001F3AC国外媒体"
+    - "DOMAIN,mytvsuperlimited.hb.omtrdc.net,\U0001F3AC国外媒体"
+    - "DOMAIN,mytvsuperlimited.sc.omtrdc.net,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,mytvsuper.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,tvb.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,dmc.nico,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,nicovideo.jp,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,nimg.jp,\U0001F3AC国外媒体"
+    - "DOMAIN-KEYWORD,nivod,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,biggggg.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,mudvod.tv,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,nbys.tv,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,nbys1.tv,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,nbyy.tv,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,newpppp.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,nivod.tv,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,nivodi.tv,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,nivodz.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,vod360.net,\U0001F3AC国外媒体"
+    - "DOMAIN-KEYWORD,olevod,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,haiwaikan.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,iole.tv,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,olehd.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,olelive.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,olevod.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,olevod.io,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,olevod.tv,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,olevodtv.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,pbs.org,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,pandora.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,phncdn.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,phprcdn.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,pornhub.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,pornhubpremium.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,qobuz.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,p-cdn.us,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,sndcdn.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,soundcloud.com,\U0001F3AC国外媒体"
+    - "DOMAIN-KEYWORD,-spotify-,\U0001F3AC国外媒体"
+    - "DOMAIN-KEYWORD,spotify.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,pscdn.co,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,scdn.co,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,spoti.fi,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,spotify.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,spotifycdn.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,spotifycdn.net,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,vevo.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,zattoo.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,tidal-cms.s3.amazonaws.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,tidal.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,tidalhifi.com,\U0001F3AC国外媒体"
+    - "DOMAIN-KEYWORD,tiktokcdn,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,tiktok.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,tiktokv.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,tiktokcdn.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,tik-tokapi.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,musical.ly,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,muscdn.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,byteoversea.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,ibytedtos.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,ibyteimg.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,isnssdk.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,ipstatp.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,sgpstatp.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,ttwebview.com,\U0001F3AC国外媒体"
+    - "DOMAIN-KEYWORD,ttvnw,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,ext-twitch.tv,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,jtvnw.net,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,ttvnw.net,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,twitch-ext.rootonline.de,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,twitch.tv,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,twitchcdn.net,\U0001F3AC国外媒体"
+    - "PROCESS-NAME,com.viu.pad,\U0001F3AC国外媒体"
+    - "PROCESS-NAME,com.viu.phone,\U0001F3AC国外媒体"
+    - "PROCESS-NAME,com.vuclip.viu,\U0001F3AC国外媒体"
+    - "DOMAIN,api.viu.now.com,\U0001F3AC国外媒体"
+    - "DOMAIN,d1k2us671qcoau.cloudfront.net,\U0001F3AC国外媒体"
+    - "DOMAIN,d2anahhhmp1ffz.cloudfront.net,\U0001F3AC国外媒体"
+    - "DOMAIN,dfp6rglgjqszk.cloudfront.net,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,cognito-identity.us-east-1.amazonaws.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,d1k2us671qcoau.cloudfront.net,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,d2anahhhmp1ffz.cloudfront.net,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,dfp6rglgjqszk.cloudfront.net,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,mobileanalytics.us-east-1.amazonaws.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,viu.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,viu.now.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,viu.tv,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,bcbolthboa-a.akamaihd.net,\U0001F3AC国外媒体"
+    - "DOMAIN,cf.prd.media.h264.io,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,discomax.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,cf-images.ap-southeast-1.prod.boltdns.net,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,cinemax.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,dai3fd1oh325y.cloudfront.net,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,execute-api.ap-southeast-1.amazonaws.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,execute-api.us-east-1.amazonaws.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,forthethrone.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,hbo.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,hbo.com.c.footprint.net,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,hbo.com.edgesuite.net,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,hbo.map.fastly.net,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,hboasia.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,hboasia1-i.akamaihd.net,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,hboasia2-i.akamaihd.net,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,hboasia3-i.akamaihd.net,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,hboasia4-i.akamaihd.net,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,hboasia5-i.akamaihd.net,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,hboasialive.akamaized.net,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,hbogeo.cust.footprint.net,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,hbogo.co.th,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,hbogo.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,hbogo.eu,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,hbogoasia.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,hbogoasia.hk,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,hbogoasia.id,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,hbogoasia.ph,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,hbogoasia.sg,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,hbogoasia.tw,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,hbogoprod-vod.akamaized.net,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,hbolb.onwardsmg.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,hbomax.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,hbomaxcdn.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,hbomaxdash.s.llnwi.net,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,hbonow.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,hbounify-prod.evergent.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,manifest.prod.boltdns.net,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,max.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,maxgo.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,now-ashare.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,now-tv.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,now.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,now.com.hk,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,nowe.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,nowe.hk,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,players.brightcove.net,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,warnermediacdn.com,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,youboranqs01.com,\U0001F3AC国外媒体"
+    - "PROCESS-NAME,com.hbo.hbonow,\U0001F3AC国外媒体"
+    - "DOMAIN-SUFFIX,biliapi.com,\U0001F3AC哔哩哔哩"
+    - "DOMAIN-SUFFIX,biliapi.net,\U0001F3AC哔哩哔哩"
+    - "DOMAIN-SUFFIX,bilibili.com,\U0001F3AC哔哩哔哩"
+    - "DOMAIN-SUFFIX,bilibili.tv,\U0001F3AC哔哩哔哩"
+    - "DOMAIN-SUFFIX,bilivideo.com,\U0001F3AC哔哩哔哩"
+    - "DOMAIN-SUFFIX,aaplimg.com,\U0001F34E苹果服务"
+    - "DOMAIN-SUFFIX,apple.co,\U0001F34E苹果服务"
+    - "DOMAIN-SUFFIX,apple.com,\U0001F34E苹果服务"
+    - "DOMAIN-SUFFIX,apple-cloudkit.com,\U0001F34E苹果服务"
+    - "DOMAIN-SUFFIX,appstore.com,\U0001F34E苹果服务"
+    - "DOMAIN-SUFFIX,cdn-apple.com,\U0001F34E苹果服务"
+    - "DOMAIN-SUFFIX,crashlytics.com,\U0001F34E苹果服务"
+    - "DOMAIN-SUFFIX,icloud.com,\U0001F34E苹果服务"
+    - "DOMAIN-SUFFIX,icloud-content.com,\U0001F34E苹果服务"
+    - "DOMAIN-SUFFIX,me.com,\U0001F34E苹果服务"
+    - "DOMAIN-SUFFIX,mzstatic.com,\U0001F34E苹果服务"
+    - "DOMAIN,www-cdn.icloud.com.akadns.net,\U0001F34E苹果服务"
+    - "DOMAIN,e122475.dscg.akamaiedge.net,\U0001F9F0Linkedln"
+    - "DOMAIN,licdn.cn.cdn20.com,\U0001F9F0Linkedln"
+    - "DOMAIN,linkedin.sc.omtrdc.net,\U0001F9F0Linkedln"
+    - "DOMAIN-SUFFIX,bizographics.com,\U0001F9F0Linkedln"
+    - "DOMAIN-SUFFIX,l-0005.dc-msedge.net,\U0001F9F0Linkedln"
+    - "DOMAIN-SUFFIX,l-0005.l-msedge.net,\U0001F9F0Linkedln"
+    - "DOMAIN-SUFFIX,licdn.cn,\U0001F9F0Linkedln"
+    - "DOMAIN-SUFFIX,licdn.com,\U0001F9F0Linkedln"
+    - "DOMAIN-SUFFIX,linkedin.at,\U0001F9F0Linkedln"
+    - "DOMAIN-SUFFIX,linkedin.cn,\U0001F9F0Linkedln"
+    - "DOMAIN-SUFFIX,linkedin.com,\U0001F9F0Linkedln"
+    - "DOMAIN-SUFFIX,lnkd.in,\U0001F9F0Linkedln"
+    - "DOMAIN-SUFFIX,epicgames.com,\U0001F3AEEpic"
+    - "DOMAIN-SUFFIX,epicgames.dev,\U0001F3AEEpic"
+    - "DOMAIN-SUFFIX,helpshift.com,\U0001F3AEEpic"
+    - "DOMAIN-SUFFIX,paragon.com,\U0001F3AEEpic"
+    - "DOMAIN-SUFFIX,unrealengine.com,\U0001F3AEEpic"
+    - DOMAIN-SUFFIX,local,DIRECT
+    - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+    - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+    - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+    - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+    - IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
+    - IP-CIDR6,::1/128,DIRECT,no-resolve
+    - IP-CIDR6,fc00::/7,DIRECT,no-resolve
+    - IP-CIDR6,fe80::/10,DIRECT,no-resolve
+    - IP-CIDR6,fd00::/8,DIRECT,no-resolve
+    - DOMAIN,app.adjust.com,DIRECT
+    - DOMAIN-SUFFIX,googletraveladservices.com,DIRECT
+    - DOMAIN,dl.google.com,DIRECT
+    - DOMAIN,mtalk.google.com,DIRECT
+    - DOMAIN,livew.l.qq.com,DIRECT
+    - DOMAIN,vd.l.qq.com,DIRECT
+    - DOMAIN,analytics.strava.com,DIRECT
+    - DOMAIN,msg.umeng.com,DIRECT
+    - DOMAIN,msg.umengcloud.com,DIRECT
+    - DOMAIN-SUFFIX,qhres.com,DIRECT
+    - DOMAIN-SUFFIX,stockwithgoods.com,DIRECT
+    - DOMAIN-SUFFIX,qhimg.com,DIRECT
+    - DOMAIN-SUFFIX,akadns.net,DIRECT
+    - DOMAIN-SUFFIX,alibaba.com,DIRECT
+    - DOMAIN-SUFFIX,alicdn.com,DIRECT
+    - DOMAIN-SUFFIX,alikunlun.com,DIRECT
+    - DOMAIN-SUFFIX,alipay.com,DIRECT
+    - DOMAIN-SUFFIX,amap.com,DIRECT
+    - DOMAIN-SUFFIX,autonavi.com,DIRECT
+    - DOMAIN-SUFFIX,dingtalk.com,DIRECT
+    - DOMAIN-SUFFIX,mxhichina.com,DIRECT
+    - DOMAIN-SUFFIX,soku.com,DIRECT
+    - DOMAIN-SUFFIX,taobao.com,DIRECT
+    - DOMAIN-SUFFIX,taobaocdn.com,DIRECT
+    - DOMAIN-SUFFIX,tbcache.com,DIRECT
+    - DOMAIN-SUFFIX,tbcdn.cn,DIRECT
+    - DOMAIN-SUFFIX,tbcdn.com,DIRECT
+    - DOMAIN-SUFFIX,tmall.com,DIRECT
+    - DOMAIN-SUFFIX,tmall.hk,DIRECT
+    - DOMAIN-SUFFIX,ykimg.com,DIRECT
+    - DOMAIN-SUFFIX,youku.com,DIRECT
+    - DOMAIN-SUFFIX,xiami.com,DIRECT
+    - DOMAIN-SUFFIX,xiami.net,DIRECT
+    - DOMAIN-SUFFIX,aaplimg.com,DIRECT
+    - DOMAIN-SUFFIX,apple.co,DIRECT
+    - DOMAIN-SUFFIX,apple.com,DIRECT
+    - DOMAIN-SUFFIX,apple-cloudkit.com,DIRECT
+    - DOMAIN-SUFFIX,appstore.com,DIRECT
+    - DOMAIN-SUFFIX,cdn-apple.com,DIRECT
+    - DOMAIN-SUFFIX,crashlytics.com,DIRECT
+    - DOMAIN-SUFFIX,icloud.com,DIRECT
+    - DOMAIN-SUFFIX,icloud-content.com,DIRECT
+    - DOMAIN-SUFFIX,me.com,DIRECT
+    - DOMAIN-SUFFIX,mzstatic.com,DIRECT
+    - DOMAIN,www-cdn.icloud.com.akadns.net,DIRECT
+    - DOMAIN-SUFFIX,baidu.com,DIRECT
+    - DOMAIN-SUFFIX,baidubcr.com,DIRECT
+    - DOMAIN-SUFFIX,bdstatic.com,DIRECT
+    - DOMAIN-SUFFIX,yunjiasu-cdn.net,DIRECT
+    - DOMAIN-SUFFIX,acgvideo.com,DIRECT
+    - DOMAIN-SUFFIX,hdslb.com,DIRECT
+    - DOMAIN-SUFFIX,blizzard.com,DIRECT
+    - DOMAIN-SUFFIX,battle.net,DIRECT
+    - DOMAIN,blzddist1-a.akamaihd.net,DIRECT
+    - DOMAIN-SUFFIX,cctv.com,DIRECT
+    - DOMAIN-SUFFIX,cctvpic.com,DIRECT
+    - DOMAIN-SUFFIX,livechina.com,DIRECT
+    - DOMAIN-SUFFIX,didialift.com,DIRECT
+    - DOMAIN-SUFFIX,didiglobal.com,DIRECT
+    - DOMAIN-SUFFIX,udache.com,DIRECT
+    - DOMAIN-SUFFIX,343480.com,DIRECT
+    - DOMAIN-SUFFIX,baduziyuan.com,DIRECT
+    - DOMAIN-SUFFIX,com-hs-hkdy.com,DIRECT
+    - DOMAIN-SUFFIX,czybjz.com,DIRECT
+    - DOMAIN-SUFFIX,dandanzan.com,DIRECT
+    - DOMAIN-SUFFIX,fjhps.com,DIRECT
+    - DOMAIN-SUFFIX,kuyunbo.club,DIRECT
+    - DOMAIN-SUFFIX,21cn.com,DIRECT
+    - DOMAIN-SUFFIX,hitv.com,DIRECT
+    - DOMAIN-SUFFIX,mgtv.com,DIRECT
+    - DOMAIN-SUFFIX,iqiyi.com,DIRECT
+    - DOMAIN-SUFFIX,iqiyipic.com,DIRECT
+    - DOMAIN-SUFFIX,71.am.com,DIRECT
+    - DOMAIN-SUFFIX,300hu.com,DIRECT
+    - DOMAIN-SUFFIX,360top.com,DIRECT
+    - DOMAIN-SUFFIX,blackdragon.com,DIRECT
+    - DOMAIN-SUFFIX,chicalot.cn,DIRECT
+    - DOMAIN-SUFFIX,dao123.com,DIRECT
+    - DOMAIN-SUFFIX,duiou.com.cn,DIRECT
+    - DOMAIN-SUFFIX,goselling.com,DIRECT
+    - DOMAIN-SUFFIX,jd-app.com,DIRECT
+    - DOMAIN-SUFFIX,jdbusiness.com,DIRECT
+    - DOMAIN-SUFFIX,jddapeigou.com,DIRECT
+    - DOMAIN-SUFFIX,jddebug.com,DIRECT
+    - DOMAIN-SUFFIX,jdfeijing.com,DIRECT
+    - DOMAIN-SUFFIX,jdx.com,DIRECT
+    - DOMAIN-SUFFIX,joybuy.com,DIRECT
+    - DOMAIN-SUFFIX,linglonglife.com,DIRECT
+    - DOMAIN-SUFFIX,minitiao.com,DIRECT
+    - DOMAIN-SUFFIX,paidaojia.cn,DIRECT
+    - DOMAIN-SUFFIX,qianxun.com,DIRECT
+    - DOMAIN-SUFFIX,qingzhouip.com,DIRECT
+    - DOMAIN-SUFFIX,sgsic.com,DIRECT
+    - DOMAIN-SUFFIX,toplife.com,DIRECT
+    - DOMAIN-SUFFIX,wdfok.com,DIRECT
+    - DOMAIN-SUFFIX,caiyu.com,DIRECT
+    - DOMAIN-SUFFIX,jkcsjd.com,DIRECT
+    - DOMAIN-SUFFIX,yiyaojd.com,DIRECT
+    - DOMAIN-SUFFIX,3.cn,DIRECT
+    - DOMAIN-SUFFIX,360buy.cn,DIRECT
+    - DOMAIN-SUFFIX,360buy.com,DIRECT
+    - DOMAIN-SUFFIX,360buy.com.cn,DIRECT
+    - DOMAIN-SUFFIX,360buyimg.com,DIRECT
+    - DOMAIN-SUFFIX,360buyinternational.com,DIRECT
+    - DOMAIN-SUFFIX,isvjd.com,DIRECT
+    - DOMAIN-SUFFIX,jd.cn,DIRECT
+    - DOMAIN-SUFFIX,jd.co.th,DIRECT
+    - DOMAIN-SUFFIX,jd.com,DIRECT
+    - DOMAIN-SUFFIX,jd.com.cn,DIRECT
+    - DOMAIN-SUFFIX,jd.hk,DIRECT
+    - DOMAIN-SUFFIX,jd.id,DIRECT
+    - DOMAIN-SUFFIX,jd.ru,DIRECT
+    - DOMAIN-SUFFIX,jd.shop,DIRECT
+    - DOMAIN-SUFFIX,jdcdn.com,DIRECT
+    - DOMAIN-SUFFIX,jdemall.com,DIRECT
+    - DOMAIN-SUFFIX,jdfw1.com,DIRECT
+    - DOMAIN-SUFFIX,jdsmartkf.com,DIRECT
+    - DOMAIN-SUFFIX,jingdong.com,DIRECT
+    - DOMAIN-SUFFIX,jingpinhui.com,DIRECT
+    - DOMAIN-SUFFIX,joybuy.es,DIRECT
+    - DOMAIN-SUFFIX,vg.com,DIRECT
+    - DOMAIN-SUFFIX,jdd-global.com,DIRECT
+    - DOMAIN-SUFFIX,jddglobal.com,DIRECT
+    - DOMAIN-SUFFIX,jdpay.com,DIRECT
+    - DOMAIN-SUFFIX,jdpaydns.com,DIRECT
+    - DOMAIN-SUFFIX,shlsyb.com,DIRECT
+    - DOMAIN-SUFFIX,tjjt360.com,DIRECT
+    - DOMAIN-SUFFIX,jdfinance.com,DIRECT
+    - DOMAIN-SUFFIX,jdjinrong.com,DIRECT
+    - DOMAIN-SUFFIX,jingdongjinrong.com,DIRECT
+    - DOMAIN-SUFFIX,baitiao.cn,DIRECT
+    - DOMAIN-SUFFIX,baitiao.com,DIRECT
+    - DOMAIN-SUFFIX,ibaitiao.com,DIRECT
+    - DOMAIN-SUFFIX,jddtv.cn,DIRECT
+    - DOMAIN-SUFFIX,jddtv.com,DIRECT
+    - DOMAIN-SUFFIX,chinabank.com.cn,DIRECT
+    - DOMAIN-SUFFIX,jdfmgt.com,DIRECT
+    - DOMAIN-SUFFIX,wangyin.com,DIRECT
+    - DOMAIN-SUFFIX,jclps.com,DIRECT
+    - DOMAIN-SUFFIX,jd-ex.cn,DIRECT
+    - DOMAIN-SUFFIX,jd-ex.com,DIRECT
+    - DOMAIN-SUFFIX,jd-ex.com.cn,DIRECT
+    - DOMAIN-SUFFIX,jd-ex.net,DIRECT
+    - DOMAIN-SUFFIX,jdl.cn,DIRECT
+    - DOMAIN-SUFFIX,jdl.com,DIRECT
+    - DOMAIN-SUFFIX,jdl.com.cn,DIRECT
+    - DOMAIN-SUFFIX,jdwl.com,DIRECT
+    - DOMAIN-SUFFIX,jhscm.com,DIRECT
+    - DOMAIN-SUFFIX,logiseasy.com,DIRECT
+    - DOMAIN-SUFFIX,ocwms.com,DIRECT
+    - DOMAIN-SUFFIX,wuliujie.cn,DIRECT
+    - DOMAIN-SUFFIX,wuliujie.com,DIRECT
+    - DOMAIN-SUFFIX,yizhitou.com,DIRECT
+    - DOMAIN-SUFFIX,buyjingxi.com,DIRECT
+    - DOMAIN-SUFFIX,jdlike.cn,DIRECT
+    - DOMAIN-SUFFIX,jingxi.com,DIRECT
+    - DOMAIN-SUFFIX,paipai.com,DIRECT
+    - DOMAIN-SUFFIX,wanggou.com,DIRECT
+    - DOMAIN-SUFFIX,yixun.com,DIRECT
+    - DOMAIN-SUFFIX,clouddatong.com,DIRECT
+    - DOMAIN-SUFFIX,cloudjinan.com,DIRECT
+    - DOMAIN-SUFFIX,cloudshanghai.com,DIRECT
+    - DOMAIN-SUFFIX,cloudtianjin.com,DIRECT
+    - DOMAIN-SUFFIX,cloudyantai.com,DIRECT
+    - DOMAIN-SUFFIX,isvjcloud.com,DIRECT
+    - DOMAIN-SUFFIX,jcloud-cdn.com,DIRECT
+    - DOMAIN-SUFFIX,jcloud.com,DIRECT
+    - DOMAIN-SUFFIX,jcloudec.com,DIRECT
+    - DOMAIN-SUFFIX,jcloudgslb.net,DIRECT
+    - DOMAIN-SUFFIX,jdcloud-edu.com,DIRECT
+    - DOMAIN-SUFFIX,jdcloud-elite.com,DIRECT
+    - DOMAIN-SUFFIX,jdcloud-mail.com,DIRECT
+    - DOMAIN-SUFFIX,jdcloud.com,DIRECT
+    - DOMAIN-SUFFIX,jdcloudsite.com,DIRECT
+    - DOMAIN-SUFFIX,jdcloud-api.com,DIRECT
+    - DOMAIN-SUFFIX,jdcloud-api.net,DIRECT
+    - DOMAIN-SUFFIX,jdcloud-openapi.com,DIRECT
+    - DOMAIN-SUFFIX,jclouddns.com,DIRECT
+    - DOMAIN-SUFFIX,jclouddns.net,DIRECT
+    - DOMAIN-SUFFIX,jcloudresolve.com,DIRECT
+    - DOMAIN-SUFFIX,jcloudresolve.net,DIRECT
+    - DOMAIN-SUFFIX,jdcloudcdn.com,DIRECT
+    - DOMAIN-SUFFIX,jdcloudcdn.net,DIRECT
+    - DOMAIN-SUFFIX,jdclouddns.com,DIRECT
+    - DOMAIN-SUFFIX,jdclouddns.net,DIRECT
+    - DOMAIN-SUFFIX,jdcloudresolve.com,DIRECT
+    - DOMAIN-SUFFIX,jdcloudresolve.net,DIRECT
+    - DOMAIN-SUFFIX,jdcloudstatus.com,DIRECT
+    - DOMAIN-SUFFIX,jdcloudstatus.net,DIRECT
+    - DOMAIN-SUFFIX,jdcloud-elive.com,DIRECT
+    - DOMAIN-SUFFIX,jdcloud-livebuy.com,DIRECT
+    - DOMAIN-SUFFIX,jcloud-cache.com,DIRECT
+    - DOMAIN-SUFFIX,jcloud-live.com,DIRECT
+    - DOMAIN-SUFFIX,jcloud-oss.com,DIRECT
+    - DOMAIN-SUFFIX,jcloudcache.com,DIRECT
+    - DOMAIN-SUFFIX,jclouddn.com,DIRECT
+    - DOMAIN-SUFFIX,jcloudgslb.com,DIRECT
+    - DOMAIN-SUFFIX,jcloudimg.com,DIRECT
+    - DOMAIN-SUFFIX,jcloudlive.com,DIRECT
+    - DOMAIN-SUFFIX,jcloudlv.com,DIRECT
+    - DOMAIN-SUFFIX,jcloudoss.com,DIRECT
+    - DOMAIN-SUFFIX,jcloudss.com,DIRECT
+    - DOMAIN-SUFFIX,jcloudstatic.com,DIRECT
+    - DOMAIN-SUFFIX,jdcache.com,DIRECT
+    - DOMAIN-SUFFIX,jdcloud-oss.com,DIRECT
+    - DOMAIN-SUFFIX,jdcontent.com,DIRECT
+    - DOMAIN-SUFFIX,jdgslb.com,DIRECT
+    - DOMAIN-SUFFIX,jcloudedge.com,DIRECT
+    - DOMAIN-SUFFIX,jcloudedge.net,DIRECT
+    - DOMAIN-SUFFIX,jcloudlb.net,DIRECT
+    - DOMAIN-SUFFIX,jcloudvideo.com,DIRECT
+    - DOMAIN-SUFFIX,jcloudvideo.net,DIRECT
+    - DOMAIN-SUFFIX,jdcloudcache.com,DIRECT
+    - DOMAIN-SUFFIX,jdcloudcache.net,DIRECT
+    - DOMAIN-SUFFIX,jdcloudedge.com,DIRECT
+    - DOMAIN-SUFFIX,jdcloudedge.net,DIRECT
+    - DOMAIN-SUFFIX,jdcloudlb.com,DIRECT
+    - DOMAIN-SUFFIX,jdcloudlb.net,DIRECT
+    - DOMAIN-SUFFIX,jdcloudlive.com,DIRECT
+    - DOMAIN-SUFFIX,jdcloudlive.net,DIRECT
+    - DOMAIN-SUFFIX,jdcloudstatic.com,DIRECT
+    - DOMAIN-SUFFIX,jdcloudstatic.net,DIRECT
+    - DOMAIN-SUFFIX,jdcloudvideo.com,DIRECT
+    - DOMAIN-SUFFIX,jdcloudvideo.net,DIRECT
+    - DOMAIN-SUFFIX,jcloud-cache.net,DIRECT
+    - DOMAIN-SUFFIX,jcloudcache.net,DIRECT
+    - DOMAIN-SUFFIX,jcloudimg.net,DIRECT
+    - DOMAIN-SUFFIX,jcloudstatic.net,DIRECT
+    - DOMAIN-SUFFIX,jdgslb.net,DIRECT
+    - DOMAIN-SUFFIX,jcloudwaf.com,DIRECT
+    - DOMAIN-SUFFIX,jcloudwaftest.cn,DIRECT
+    - DOMAIN-SUFFIX,jcloudwaftest.com,DIRECT
+    - DOMAIN-SUFFIX,jcloudwaftest.net,DIRECT
+    - DOMAIN-SUFFIX,jdcloudwaf.com,DIRECT
+    - DOMAIN-SUFFIX,jcloudcs.com,DIRECT
+    - DOMAIN-SUFFIX,jcloudlb.com,DIRECT
+    - DOMAIN-SUFFIX,jdcloudcs.com,DIRECT
+    - DOMAIN-SUFFIX,mayshijia.com,DIRECT
+    - DOMAIN-SUFFIX,missjia.net,DIRECT
+    - DOMAIN-SUFFIX,prestodb-china.com,DIRECT
+    - DOMAIN-SUFFIX,prestodb.net.cn,DIRECT
+    - DOMAIN-SUFFIX,cloud-beijing.com,DIRECT
+    - DOMAIN-SUFFIX,cloud-hebi.com,DIRECT
+    - DOMAIN-SUFFIX,cloud-ningbo.com,DIRECT
+    - DOMAIN-SUFFIX,cloud-ordos.com,DIRECT
+    - DOMAIN-SUFFIX,cloud-shenzhen.com,DIRECT
+    - DOMAIN-SUFFIX,cloud-shiyan.com,DIRECT
+    - DOMAIN-SUFFIX,cloud-wuhan.com,DIRECT
+    - DOMAIN-SUFFIX,cloud-xian.com,DIRECT
+    - DOMAIN-SUFFIX,cloud-xm.com,DIRECT
+    - DOMAIN-SUFFIX,cloud-zhaoqing.com,DIRECT
+    - DOMAIN-SUFFIX,cloud-zhongwei.com,DIRECT
+    - DOMAIN-SUFFIX,cloudanqing.com,DIRECT
+    - DOMAIN-SUFFIX,cloudbaoshan.com,DIRECT
+    - DOMAIN-SUFFIX,cloudbeibei.com,DIRECT
+    - DOMAIN-SUFFIX,cloudbinzhou.com,DIRECT
+    - DOMAIN-SUFFIX,cloudchangde.com,DIRECT
+    - DOMAIN-SUFFIX,cloudchangsha.com,DIRECT
+    - DOMAIN-SUFFIX,cloudchangzhou.com,DIRECT
+    - DOMAIN-SUFFIX,cloudchaozhou.com,DIRECT
+    - DOMAIN-SUFFIX,cloudchengde.com,DIRECT
+    - DOMAIN-SUFFIX,cloudchengdu.com,DIRECT
+    - DOMAIN-SUFFIX,cloudchuzhou.com,DIRECT
+    - DOMAIN-SUFFIX,cloudczs.com,DIRECT
+    - DOMAIN-SUFFIX,clouddalian.com,DIRECT
+    - DOMAIN-SUFFIX,clouddongying.com,DIRECT
+    - DOMAIN-SUFFIX,cloudfoshan.com,DIRECT
+    - DOMAIN-SUFFIX,cloudfuqing.com,DIRECT
+    - DOMAIN-SUFFIX,cloudganzhou.com,DIRECT
+    - DOMAIN-SUFFIX,cloudguangzhou.com,DIRECT
+    - DOMAIN-SUFFIX,cloudhaidong.com,DIRECT
+    - DOMAIN-SUFFIX,cloudhefei.com,DIRECT
+    - DOMAIN-SUFFIX,cloudhengshui.com,DIRECT
+    - DOMAIN-SUFFIX,cloudhuaihua.com,DIRECT
+    - DOMAIN-SUFFIX,cloudhuizhou.com,DIRECT
+    - DOMAIN-SUFFIX,cloudjinchang.com,DIRECT
+    - DOMAIN-SUFFIX,cloudjingzhou.com,DIRECT
+    - DOMAIN-SUFFIX,cloudjining.com,DIRECT
+    - DOMAIN-SUFFIX,cloudjiujiang.com,DIRECT
+    - DOMAIN-SUFFIX,cloudkunming.com,DIRECT
+    - DOMAIN-SUFFIX,cloudleshan.com,DIRECT
+    - DOMAIN-SUFFIX,cloudlijiang.com,DIRECT
+    - DOMAIN-SUFFIX,cloudlishui.com,DIRECT
+    - DOMAIN-SUFFIX,cloudluohe.com,DIRECT
+    - DOMAIN-SUFFIX,cloudluoyang.com,DIRECT
+    - DOMAIN-SUFFIX,cloudmeishan.com,DIRECT
+    - DOMAIN-SUFFIX,cloudnanan.com,DIRECT
+    - DOMAIN-SUFFIX,cloudnanjing.com,DIRECT
+    - DOMAIN-SUFFIX,cloudnanning.com,DIRECT
+    - DOMAIN-SUFFIX,cloudnantong.com,DIRECT
+    - DOMAIN-SUFFIX,cloudquanzhou.com,DIRECT
+    - DOMAIN-SUFFIX,cloudsanya.com,DIRECT
+    - DOMAIN-SUFFIX,cloudshaoyang.com,DIRECT
+    - DOMAIN-SUFFIX,cloudshenfuxingqu.com,DIRECT
+    - DOMAIN-SUFFIX,cloudsiping.com,DIRECT
+    - DOMAIN-SUFFIX,cloudsuqian.com,DIRECT
+    - DOMAIN-SUFFIX,cloudtangshan.com,DIRECT
+    - DOMAIN-SUFFIX,cloudtongchuan.com,DIRECT
+    - DOMAIN-SUFFIX,cloudtongliang.com,DIRECT
+    - DOMAIN-SUFFIX,cloudweinan.com,DIRECT
+    - DOMAIN-SUFFIX,cloudxiangtan.com,DIRECT
+    - DOMAIN-SUFFIX,cloudxianyou.com,DIRECT
+    - DOMAIN-SUFFIX,cloudxining.com,DIRECT
+    - DOMAIN-SUFFIX,cloudyanan.com,DIRECT
+    - DOMAIN-SUFFIX,cloudyancheng.com,DIRECT
+    - DOMAIN-SUFFIX,cloudyinchuan.com,DIRECT
+    - DOMAIN-SUFFIX,cloudyueyang.com,DIRECT
+    - DOMAIN-SUFFIX,cloudyuncheng.com,DIRECT
+    - DOMAIN-SUFFIX,cloudyuxi.com,DIRECT
+    - DOMAIN-SUFFIX,cloudzhongshan.com,DIRECT
+    - DOMAIN-SUFFIX,cloudzhuhai.com,DIRECT
+    - DOMAIN-SUFFIX,xianjiqun.com,DIRECT
+    - DOMAIN-SUFFIX,xjoycity.com,DIRECT
+    - DOMAIN-SUFFIX,7fresh.com,DIRECT
+    - DOMAIN-SUFFIX,1huizhan.com,DIRECT
+    - DOMAIN-SUFFIX,info-insur.com,DIRECT
+    - DOMAIN-SUFFIX,jdworldwide.com,DIRECT
+    - DOMAIN-SUFFIX,yhcdn.cn,DIRECT
+    - DOMAIN-SUFFIX,yhd.com,DIRECT
+    - DOMAIN-SUFFIX,yihaodian.com,DIRECT
+    - DOMAIN-SUFFIX,yihaodianimg.com,DIRECT
+    - DOMAIN-SUFFIX,yihaomall.com,DIRECT
+    - DOMAIN-SUFFIX,iciba.com,DIRECT
+    - DOMAIN-SUFFIX,ksosoft.com,DIRECT
+    - DOMAIN-SUFFIX,meitu.com,DIRECT
+    - DOMAIN-SUFFIX,meitudata.com,DIRECT
+    - DOMAIN-SUFFIX,meitustat.com,DIRECT
+    - DOMAIN-SUFFIX,meipai.com,DIRECT
+    - DOMAIN-SUFFIX,duokan.com,DIRECT
+    - DOMAIN-SUFFIX,mi-img.com,DIRECT
+    - DOMAIN-SUFFIX,miui.com,DIRECT
+    - DOMAIN-SUFFIX,miwifi.com,DIRECT
+    - DOMAIN-SUFFIX,xiaomi.com,DIRECT
+    - DOMAIN-SUFFIX,microsoft.com,DIRECT
+    - DOMAIN-SUFFIX,msecnd.net,DIRECT
+    - DOMAIN-SUFFIX,office365.com,DIRECT
+    - DOMAIN-SUFFIX,outlook.com,DIRECT
+    - DOMAIN-SUFFIX,s-microsoft.com,DIRECT
+    - DOMAIN-SUFFIX,visualstudio.com,DIRECT
+    - DOMAIN-SUFFIX,windows.com,DIRECT
+    - DOMAIN-SUFFIX,windowsupdate.com,DIRECT
+    - DOMAIN,officecdn-microsoft-com.akamaized.net,DIRECT
+    - DOMAIN-SUFFIX,163.com,DIRECT
+    - DOMAIN-SUFFIX,126.net,DIRECT
+    - DOMAIN-SUFFIX,127.net,DIRECT
+    - DOMAIN-SUFFIX,163yun.com,DIRECT
+    - DOMAIN-SUFFIX,lofter.com,DIRECT
+    - DOMAIN-SUFFIX,netease.com,DIRECT
+    - DOMAIN-SUFFIX,ydstatic.com,DIRECT
+    - DOMAIN-SUFFIX,sina.com,DIRECT
+    - DOMAIN-SUFFIX,weibo.com,DIRECT
+    - DOMAIN-SUFFIX,weibocdn.com,DIRECT
+    - DOMAIN-SUFFIX,sohu.com,DIRECT
+    - DOMAIN-SUFFIX,sohucs.com,DIRECT
+    - DOMAIN-SUFFIX,sohu-inc.com,DIRECT
+    - DOMAIN-SUFFIX,v-56.com,DIRECT
+    - DOMAIN-SUFFIX,sogo.com,DIRECT
+    - DOMAIN-SUFFIX,sogou.com,DIRECT
+    - DOMAIN-SUFFIX,sogoucdn.com,DIRECT
+    - DOMAIN-SUFFIX,gtimg.com,DIRECT
+    - DOMAIN-SUFFIX,idqqimg.com,DIRECT
+    - DOMAIN-SUFFIX,igamecj.com,DIRECT
+    - DOMAIN-SUFFIX,myapp.com,DIRECT
+    - DOMAIN-SUFFIX,myqcloud.com,DIRECT
+    - DOMAIN-SUFFIX,qq.com,DIRECT
+    - DOMAIN-SUFFIX,tencent.com,DIRECT
+    - DOMAIN-SUFFIX,tencent-cloud.net,DIRECT
+    - DOMAIN-SUFFIX,jstucdn.com,DIRECT
+    - DOMAIN-SUFFIX,zimuzu.io,DIRECT
+    - DOMAIN-SUFFIX,zimuzu.tv,DIRECT
+    - DOMAIN-SUFFIX,zmz2019.com,DIRECT
+    - DOMAIN-SUFFIX,zmzapi.com,DIRECT
+    - DOMAIN-SUFFIX,zmzapi.net,DIRECT
+    - DOMAIN-SUFFIX,zmzfile.com,DIRECT
+    - DOMAIN-SUFFIX,ccgslb.com,DIRECT
+    - DOMAIN-SUFFIX,ccgslb.net,DIRECT
+    - DOMAIN-SUFFIX,chinanetcenter.com,DIRECT
+    - DOMAIN-SUFFIX,meixincdn.com,DIRECT
+    - DOMAIN-SUFFIX,ourdvs.com,DIRECT
+    - DOMAIN-SUFFIX,staticdn.net,DIRECT
+    - DOMAIN-SUFFIX,wangsu.com,DIRECT
+    - DOMAIN-SUFFIX,ipip.net,DIRECT
+    - DOMAIN-SUFFIX,ip.la,DIRECT
+    - DOMAIN-SUFFIX,ip-cdn.com,DIRECT
+    - DOMAIN-SUFFIX,ipv6-test.com,DIRECT
+    - DOMAIN-SUFFIX,test-ipv6.com,DIRECT
+    - DOMAIN-SUFFIX,whatismyip.com,DIRECT
+    - DOMAIN-SUFFIX,netspeedtestmaster.com,DIRECT
+    - DOMAIN,speedtest.macpaw.com,DIRECT
+    - DOMAIN-SUFFIX,awesome-hd.me,DIRECT
+    - DOMAIN-SUFFIX,broadcasthe.net,DIRECT
+    - DOMAIN-SUFFIX,chdbits.co,DIRECT
+    - DOMAIN-SUFFIX,classix-unlimited.co.uk,DIRECT
+    - DOMAIN-SUFFIX,empornium.me,DIRECT
+    - DOMAIN-SUFFIX,gazellegames.net,DIRECT
+    - DOMAIN-SUFFIX,hdchina.org,DIRECT
+    - DOMAIN-SUFFIX,hdsky.me,DIRECT
+    - DOMAIN-SUFFIX,icetorrent.org,DIRECT
+    - DOMAIN-SUFFIX,jpopsuki.eu,DIRECT
+    - DOMAIN-SUFFIX,keepfrds.com,DIRECT
+    - DOMAIN-SUFFIX,madsrevolution.net,DIRECT
+    - DOMAIN-SUFFIX,m-team.cc,DIRECT
+    - DOMAIN-SUFFIX,nanyangpt.com,DIRECT
+    - DOMAIN-SUFFIX,ncore.cc,DIRECT
+    - DOMAIN-SUFFIX,open.cd,DIRECT
+    - DOMAIN-SUFFIX,ourbits.club,DIRECT
+    - DOMAIN-SUFFIX,passthepopcorn.me,DIRECT
+    - DOMAIN-SUFFIX,privatehd.to,DIRECT
+    - DOMAIN-SUFFIX,redacted.ch,DIRECT
+    - DOMAIN-SUFFIX,springsunday.net,DIRECT
+    - DOMAIN-SUFFIX,tjupt.org,DIRECT
+    - DOMAIN-SUFFIX,totheglory.im,DIRECT
+    - DOMAIN-SUFFIX,acm.org,DIRECT
+    - DOMAIN-SUFFIX,acs.org,DIRECT
+    - DOMAIN-SUFFIX,aip.org,DIRECT
+    - DOMAIN-SUFFIX,ams.org,DIRECT
+    - DOMAIN-SUFFIX,annualreviews.org,DIRECT
+    - DOMAIN-SUFFIX,aps.org,DIRECT
+    - DOMAIN-SUFFIX,ascelibrary.org,DIRECT
+    - DOMAIN-SUFFIX,asm.org,DIRECT
+    - DOMAIN-SUFFIX,asme.org,DIRECT
+    - DOMAIN-SUFFIX,astm.org,DIRECT
+    - DOMAIN-SUFFIX,bmj.com,DIRECT
+    - DOMAIN-SUFFIX,cambridge.org,DIRECT
+    - DOMAIN-SUFFIX,cas.org,DIRECT
+    - DOMAIN-SUFFIX,clarivate.com,DIRECT
+    - DOMAIN-SUFFIX,ebscohost.com,DIRECT
+    - DOMAIN-SUFFIX,emerald.com,DIRECT
+    - DOMAIN-SUFFIX,engineeringvillage.com,DIRECT
+    - DOMAIN-SUFFIX,icevirtuallibrary.com,DIRECT
+    - DOMAIN-SUFFIX,ieee.org,DIRECT
+    - DOMAIN-SUFFIX,imf.org,DIRECT
+    - DOMAIN-SUFFIX,iop.org,DIRECT
+    - DOMAIN-SUFFIX,jamanetwork.com,DIRECT
+    - DOMAIN-SUFFIX,jhu.edu,DIRECT
+    - DOMAIN-SUFFIX,jstor.org,DIRECT
+    - DOMAIN-SUFFIX,karger.com,DIRECT
+    - DOMAIN-SUFFIX,libguides.com,DIRECT
+    - DOMAIN-SUFFIX,madsrevolution.net,DIRECT
+    - DOMAIN-SUFFIX,mpg.de,DIRECT
+    - DOMAIN-SUFFIX,myilibrary.com,DIRECT
+    - DOMAIN-SUFFIX,nature.com,DIRECT
+    - DOMAIN-SUFFIX,oecd-ilibrary.org,DIRECT
+    - DOMAIN-SUFFIX,osapublishing.org,DIRECT
+    - DOMAIN-SUFFIX,oup.com,DIRECT
+    - DOMAIN-SUFFIX,ovid.com,DIRECT
+    - DOMAIN-SUFFIX,oxfordartonline.com,DIRECT
+    - DOMAIN-SUFFIX,oxfordbibliographies.com,DIRECT
+    - DOMAIN-SUFFIX,oxfordmusiconline.com,DIRECT
+    - DOMAIN-SUFFIX,pnas.org,DIRECT
+    - DOMAIN-SUFFIX,proquest.com,DIRECT
+    - DOMAIN-SUFFIX,rsc.org,DIRECT
+    - DOMAIN-SUFFIX,sagepub.com,DIRECT
+    - DOMAIN-SUFFIX,sciencedirect.com,DIRECT
+    - DOMAIN-SUFFIX,sciencemag.org,DIRECT
+    - DOMAIN-SUFFIX,scopus.com,DIRECT
+    - DOMAIN-SUFFIX,siam.org,DIRECT
+    - DOMAIN-SUFFIX,spiedigitallibrary.org,DIRECT
+    - DOMAIN-SUFFIX,springer.com,DIRECT
+    - DOMAIN-SUFFIX,springerlink.com,DIRECT
+    - DOMAIN-SUFFIX,tandfonline.com,DIRECT
+    - DOMAIN-SUFFIX,un.org,DIRECT
+    - DOMAIN-SUFFIX,uni-bielefeld.de,DIRECT
+    - DOMAIN-SUFFIX,webofknowledge.com,DIRECT
+    - DOMAIN-SUFFIX,westlaw.com,DIRECT
+    - DOMAIN-SUFFIX,wiley.com,DIRECT
+    - DOMAIN-SUFFIX,worldbank.org,DIRECT
+    - DOMAIN-SUFFIX,worldscientific.com,DIRECT
+    - DOMAIN-SUFFIX,cn,DIRECT
+    - DOMAIN-SUFFIX,360in.com,DIRECT
+    - DOMAIN-SUFFIX,51ym.me,DIRECT
+    - DOMAIN-SUFFIX,8686c.com,DIRECT
+    - DOMAIN-SUFFIX,abchina.com,DIRECT
+    - DOMAIN-SUFFIX,accuweather.com,DIRECT
+    - DOMAIN-SUFFIX,aicoinstorge.com,DIRECT
+    - DOMAIN-SUFFIX,air-matters.com,DIRECT
+    - DOMAIN-SUFFIX,air-matters.io,DIRECT
+    - DOMAIN-SUFFIX,aixifan.com,DIRECT
+    - DOMAIN-SUFFIX,amd.com,DIRECT
+    - DOMAIN-SUFFIX,b612.net,DIRECT
+    - DOMAIN-SUFFIX,bdatu.com,DIRECT
+    - DOMAIN-SUFFIX,beitaichufang.com,DIRECT
+    - DOMAIN-SUFFIX,bjango.com,DIRECT
+    - DOMAIN-SUFFIX,booking.com,DIRECT
+    - DOMAIN-SUFFIX,bstatic.com,DIRECT
+    - DOMAIN-SUFFIX,cailianpress.com,DIRECT
+    - DOMAIN-SUFFIX,camera360.com,DIRECT
+    - DOMAIN-SUFFIX,chinaso.com,DIRECT
+    - DOMAIN-SUFFIX,chua.pro,DIRECT
+    - DOMAIN-SUFFIX,chuimg.com,DIRECT
+    - DOMAIN-SUFFIX,chunyu.mobi,DIRECT
+    - DOMAIN-SUFFIX,chushou.tv,DIRECT
+    - DOMAIN-SUFFIX,cmbchina.com,DIRECT
+    - DOMAIN-SUFFIX,cmbimg.com,DIRECT
+    - DOMAIN-SUFFIX,ctrip.com,DIRECT
+    - DOMAIN-SUFFIX,dfcfw.com,DIRECT
+    - DOMAIN-SUFFIX,docschina.org,DIRECT
+    - DOMAIN-SUFFIX,douban.com,DIRECT
+    - DOMAIN-SUFFIX,doubanio.com,DIRECT
+    - DOMAIN-SUFFIX,douyu.com,DIRECT
+    - DOMAIN-SUFFIX,dxycdn.com,DIRECT
+    - DOMAIN-SUFFIX,dytt8.net,DIRECT
+    - DOMAIN-SUFFIX,eastmoney.com,DIRECT
+    - DOMAIN-SUFFIX,eudic.net,DIRECT
+    - DOMAIN-SUFFIX,feng.com,DIRECT
+    - DOMAIN-SUFFIX,fengkongcloud.com,DIRECT
+    - DOMAIN-SUFFIX,frdic.com,DIRECT
+    - DOMAIN-SUFFIX,futu5.com,DIRECT
+    - DOMAIN-SUFFIX,futunn.com,DIRECT
+    - DOMAIN-SUFFIX,gandi.net,DIRECT
+    - DOMAIN-SUFFIX,geilicdn.com,DIRECT
+    - DOMAIN-SUFFIX,getpricetag.com,DIRECT
+    - DOMAIN-SUFFIX,gifshow.com,DIRECT
+    - DOMAIN-SUFFIX,godic.net,DIRECT
+    - DOMAIN-SUFFIX,hicloud.com,DIRECT
+    - DOMAIN-SUFFIX,hongxiu.com,DIRECT
+    - DOMAIN-SUFFIX,hostbuf.com,DIRECT
+    - DOMAIN-SUFFIX,huxiucdn.com,DIRECT
+    - DOMAIN-SUFFIX,huya.com,DIRECT
+    - DOMAIN-SUFFIX,infinitynewtab.com,DIRECT
+    - DOMAIN-SUFFIX,ithome.com,DIRECT
+    - DOMAIN-SUFFIX,java.com,DIRECT
+    - DOMAIN-SUFFIX,jidian.im,DIRECT
+    - DOMAIN-SUFFIX,kaiyanapp.com,DIRECT
+    - DOMAIN-SUFFIX,kaspersky-labs.com,DIRECT
+    - DOMAIN-SUFFIX,keepcdn.com,DIRECT
+    - DOMAIN-SUFFIX,kkmh.com,DIRECT
+    - DOMAIN-SUFFIX,loli.net,DIRECT
+    - DOMAIN-SUFFIX,luojilab.com,DIRECT
+    - DOMAIN-SUFFIX,maoyan.com,DIRECT
+    - DOMAIN-SUFFIX,maoyun.tv,DIRECT
+    - DOMAIN-SUFFIX,meituan.com,DIRECT
+    - DOMAIN-SUFFIX,meituan.net,DIRECT
+    - DOMAIN-SUFFIX,mobike.com,DIRECT
+    - DOMAIN-SUFFIX,moke.com,DIRECT
+    - DOMAIN-SUFFIX,mubu.com,DIRECT
+    - DOMAIN-SUFFIX,myzaker.com,DIRECT
+    - DOMAIN-SUFFIX,nim-lang-cn.org,DIRECT
+    - DOMAIN-SUFFIX,nvidia.com,DIRECT
+    - DOMAIN-SUFFIX,oracle.com,DIRECT
+    - DOMAIN-SUFFIX,paypal.com,DIRECT
+    - DOMAIN-SUFFIX,paypalobjects.com,DIRECT
+    - DOMAIN-SUFFIX,qdaily.com,DIRECT
+    - DOMAIN-SUFFIX,qidian.com,DIRECT
+    - DOMAIN-SUFFIX,qyer.com,DIRECT
+    - DOMAIN-SUFFIX,qyerstatic.com,DIRECT
+    - DOMAIN-SUFFIX,raychase.net,DIRECT
+    - DOMAIN-SUFFIX,ronghub.com,DIRECT
+    - DOMAIN-SUFFIX,ruguoapp.com,DIRECT
+    - DOMAIN-SUFFIX,s-reader.com,DIRECT
+    - DOMAIN-SUFFIX,sankuai.com,DIRECT
+    - DOMAIN-SUFFIX,scomper.me,DIRECT
+    - DOMAIN-SUFFIX,seafile.com,DIRECT
+    - DOMAIN-SUFFIX,sm.ms,DIRECT
+    - DOMAIN-SUFFIX,smzdm.com,DIRECT
+    - DOMAIN-SUFFIX,snapdrop.net,DIRECT
+    - DOMAIN-SUFFIX,snwx.com,DIRECT
+    - DOMAIN-SUFFIX,sspai.com,DIRECT
+    - DOMAIN-SUFFIX,takungpao.com,DIRECT
+    - DOMAIN-SUFFIX,teamviewer.com,DIRECT
+    - DOMAIN-SUFFIX,tianyancha.com,DIRECT
+    - DOMAIN-SUFFIX,udacity.com,DIRECT
+    - DOMAIN-SUFFIX,uning.com,DIRECT
+    - DOMAIN-SUFFIX,vmware.com,DIRECT
+    - DOMAIN-SUFFIX,weather.com,DIRECT
+    - DOMAIN-SUFFIX,weico.cc,DIRECT
+    - DOMAIN-SUFFIX,weidian.com,DIRECT
+    - DOMAIN-SUFFIX,xiachufang.com,DIRECT
+    - DOMAIN-SUFFIX,ximalaya.com,DIRECT
+    - DOMAIN-SUFFIX,xinhuanet.com,DIRECT
+    - DOMAIN-SUFFIX,xmcdn.com,DIRECT
+    - DOMAIN-SUFFIX,yangkeduo.com,DIRECT
+    - DOMAIN-SUFFIX,zhangzishi.cc,DIRECT
+    - DOMAIN-SUFFIX,zhihu.com,DIRECT
+    - DOMAIN-SUFFIX,zhimg.com,DIRECT
+    - DOMAIN-SUFFIX,zhuihd.com,DIRECT
+    - DOMAIN,download.jetbrains.com,DIRECT
+    - DOMAIN,images-cn.ssl-images-amazon.com,DIRECT
+    - DOMAIN,apd-pcdnwxlogin.teg.tencent-cloud.net,DIRECT
+    - DOMAIN,btrace.qq.com,DIRECT
+    - DOMAIN,dldir1.qq.com,DIRECT
+    - DOMAIN,slife.xy-asia.com,DIRECT
+    - DOMAIN,soup.v.qq.com,DIRECT
+    - DOMAIN,vweixinf.tc.qq.com,DIRECT
+    - DOMAIN,weixin110.qq.com,DIRECT
+    - DOMAIN,wup.imtt.qq.com,DIRECT
+    - DOMAIN-SUFFIX,iot-tencent.com,DIRECT
+    - DOMAIN-SUFFIX,lbs.gtimg.com,DIRECT
+    - DOMAIN-SUFFIX,map.qq.com,DIRECT
+    - DOMAIN-SUFFIX,qlogo.cn,DIRECT
+    - DOMAIN-SUFFIX,qpic.cn,DIRECT
+    - DOMAIN-SUFFIX,servicewechat.com,DIRECT
+    - DOMAIN-SUFFIX,tenpay.com,DIRECT
+    - DOMAIN-SUFFIX,up-hl.3g.qq.com,DIRECT
+    - DOMAIN-SUFFIX,vweixinthumb.tc.qq.com,DIRECT
+    - DOMAIN-SUFFIX,wechat.com,DIRECT
+    - DOMAIN-SUFFIX,wechatlegal.net,DIRECT
+    - DOMAIN-SUFFIX,wechatos.net,DIRECT
+    - DOMAIN-SUFFIX,wechatpay.com,DIRECT
+    - DOMAIN-SUFFIX,weixin.com,DIRECT
+    - DOMAIN-SUFFIX,weixin.qq.com,DIRECT
+    - DOMAIN-SUFFIX,weixinbridge.com,DIRECT
+    - DOMAIN-SUFFIX,weixinsxy.com,DIRECT
+    - DOMAIN-SUFFIX,wx.gtimg.com,DIRECT
+    - DOMAIN-SUFFIX,wx.qq.com,DIRECT
+    - DOMAIN-SUFFIX,wxapp.tc.qq.com,DIRECT
+    - DOMAIN-SUFFIX,wxs.qq.com,DIRECT
+    - DOMAIN-SUFFIX,yun-hl.3g.qq.com,DIRECT
+    - DOMAIN-SUFFIX,4006806555.com,DIRECT
+    - DOMAIN-SUFFIX,51diyring.com,DIRECT
+    - DOMAIN-SUFFIX,51lesheng.cn,DIRECT
+    - DOMAIN-SUFFIX,51lesheng.com,DIRECT
+    - DOMAIN-SUFFIX,51znyx.cn,DIRECT
+    - DOMAIN-SUFFIX,51znyx.com,DIRECT
+    - DOMAIN-SUFFIX,91qycl.cn,DIRECT
+    - DOMAIN-SUFFIX,91qycl.com,DIRECT
+    - DOMAIN-SUFFIX,91ting.net,DIRECT
+    - DOMAIN-SUFFIX,91znyx.cn,DIRECT
+    - DOMAIN-SUFFIX,91znyx.com,DIRECT
+    - DOMAIN-SUFFIX,adsring.cn,DIRECT
+    - DOMAIN-SUFFIX,ai-daxue.com,DIRECT
+    - DOMAIN-SUFFIX,aidaxue.com,DIRECT
+    - DOMAIN-SUFFIX,aifuwus.com,DIRECT
+    - DOMAIN-SUFFIX,ceshiservice.cn,DIRECT
+    - DOMAIN-SUFFIX,changyan.cn,DIRECT
+    - DOMAIN-SUFFIX,changyan.com,DIRECT
+    - DOMAIN-SUFFIX,chinese-learn.cn,DIRECT
+    - DOMAIN-SUFFIX,chinese-learn.com.cn,DIRECT
+    - DOMAIN-SUFFIX,chinese-learning.cn,DIRECT
+    - DOMAIN-SUFFIX,chinese-learning.com.cn,DIRECT
+    - DOMAIN-SUFFIX,ciqujia.cn,DIRECT
+    - DOMAIN-SUFFIX,cltt.org,DIRECT
+    - DOMAIN-SUFFIX,cogskl.com,DIRECT
+    - DOMAIN-SUFFIX,colp.com.cn,DIRECT
+    - DOMAIN-SUFFIX,cycore.cn,DIRECT
+    - DOMAIN-SUFFIX,cyservice.cn,DIRECT
+    - DOMAIN-SUFFIX,diyring.cc,DIRECT
+    - DOMAIN-SUFFIX,dungkarime.com,DIRECT
+    - DOMAIN-SUFFIX,edulines.cn,DIRECT
+    - DOMAIN-SUFFIX,edux.design,DIRECT
+    - DOMAIN-SUFFIX,eltt.org,DIRECT
+    - DOMAIN-SUFFIX,exd.design,DIRECT
+    - DOMAIN-SUFFIX,fxk.net.cn,DIRECT
+    - DOMAIN-SUFFIX,fxkedu.cn,DIRECT
+    - DOMAIN-SUFFIX,fxkedu.com,DIRECT
+    - DOMAIN-SUFFIX,guguread.com,DIRECT
+    - DOMAIN-SUFFIX,gxfinfr.com,DIRECT
+    - DOMAIN-SUFFIX,gyxx365.com,DIRECT
+    - DOMAIN-SUFFIX,haitunvoice.com,DIRECT
+    - DOMAIN-SUFFIX,hd-english.com,DIRECT
+    - DOMAIN-SUFFIX,hd-english.net,DIRECT
+    - DOMAIN-SUFFIX,himorfei.com,DIRECT
+    - DOMAIN-SUFFIX,hudong100.cn,DIRECT
+    - DOMAIN-SUFFIX,hudong100.com,DIRECT
+    - DOMAIN-SUFFIX,hudong100.net,DIRECT
+    - DOMAIN-SUFFIX,hudong100.org,DIRECT
+    - DOMAIN-SUFFIX,i-mock.cn,DIRECT
+    - DOMAIN-SUFFIX,i-mock.com,DIRECT
+    - DOMAIN-SUFFIX,ichangyan.com,DIRECT
+    - DOMAIN-SUFFIX,iflyaiedu.cn,DIRECT
+    - DOMAIN-SUFFIX,iflyaiedu.com,DIRECT
+    - DOMAIN-SUFFIX,iflyauto-solution.com,DIRECT
+    - DOMAIN-SUFFIX,iflybi.cn,DIRECT
+    - DOMAIN-SUFFIX,iflydatahub.com,DIRECT
+    - DOMAIN-SUFFIX,iflydocs.com,DIRECT
+    - DOMAIN-SUFFIX,iflyink.com,DIRECT
+    - DOMAIN-SUFFIX,iflyinsure.cn,DIRECT
+    - DOMAIN-SUFFIX,iflyiot.com,DIRECT
+    - DOMAIN-SUFFIX,iflynote.com,DIRECT
+    - DOMAIN-SUFFIX,iflyos.cn,DIRECT
+    - DOMAIN-SUFFIX,iflyread.cn,DIRECT
+    - DOMAIN-SUFFIX,iflyread.com,DIRECT
+    - DOMAIN-SUFFIX,iflyrec.com,DIRECT
+    - DOMAIN-SUFFIX,iflyresearch.com,DIRECT
+    - DOMAIN-SUFFIX,iflysec.com,DIRECT
+    - DOMAIN-SUFFIX,iflytek.com,DIRECT
+    - DOMAIN-SUFFIX,iflytek.com.cn,DIRECT
+    - DOMAIN-SUFFIX,iflytekauto.cn,DIRECT
+    - DOMAIN-SUFFIX,iflytekin.com,DIRECT
+    - DOMAIN-SUFFIX,iflytektstd.com,DIRECT
+    - DOMAIN-SUFFIX,iflytoy.com,DIRECT
+    - DOMAIN-SUFFIX,ihou.com,DIRECT
+    - DOMAIN-SUFFIX,isay365.cn,DIRECT
+    - DOMAIN-SUFFIX,isay365.com,DIRECT
+    - DOMAIN-SUFFIX,isay365.com.cn,DIRECT
+    - DOMAIN-SUFFIX,isay365.hk,DIRECT
+    - DOMAIN-SUFFIX,isay365.net,DIRECT
+    - DOMAIN-SUFFIX,isay365.net.cn,DIRECT
+    - DOMAIN-SUFFIX,isay365.org,DIRECT
+    - DOMAIN-SUFFIX,isayabc.com,DIRECT
+    - DOMAIN-SUFFIX,itocoo.cn,DIRECT
+    - DOMAIN-SUFFIX,iyuji.cn,DIRECT
+    - DOMAIN-SUFFIX,jicaibao.com,DIRECT
+    - DOMAIN-SUFFIX,khfw.net.cn,DIRECT
+    - DOMAIN-SUFFIX,khfwedu.cn,DIRECT
+    - DOMAIN-SUFFIX,khfwedu.com,DIRECT
+    - DOMAIN-SUFFIX,koukao.cn,DIRECT
+    - DOMAIN-SUFFIX,koukao.com.cn,DIRECT
+    - DOMAIN-SUFFIX,koukao.net,DIRECT
+    - DOMAIN-SUFFIX,koukao.org,DIRECT
+    - DOMAIN-SUFFIX,kuyin123.com,DIRECT
+    - DOMAIN-SUFFIX,kuyinxiu.com,DIRECT
+    - DOMAIN-SUFFIX,kuyinxiuxiu.com,DIRECT
+    - DOMAIN-SUFFIX,kuyinyun.com,DIRECT
+    - DOMAIN-SUFFIX,learningsj.com,DIRECT
+    - DOMAIN-SUFFIX,lingxicloud.com,DIRECT
+    - DOMAIN-SUFFIX,linkspeech.cn,DIRECT
+    - DOMAIN-SUFFIX,mingshi100.cn,DIRECT
+    - DOMAIN-SUFFIX,mingshi100.com,DIRECT
+    - DOMAIN-SUFFIX,mingshi100.com.cn,DIRECT
+    - DOMAIN-SUFFIX,mingshi100.net,DIRECT
+    - DOMAIN-SUFFIX,musicd.cc,DIRECT
+    - DOMAIN-SUFFIX,openauth.cn,DIRECT
+    - DOMAIN-SUFFIX,openspeech.cn,DIRECT
+    - DOMAIN-SUFFIX,openstorage.cn,DIRECT
+    - DOMAIN-SUFFIX,peiyinge.com,DIRECT
+    - DOMAIN-SUFFIX,peiyingefiles.com,DIRECT
+    - DOMAIN-SUFFIX,peiyingo.com,DIRECT
+    - DOMAIN-SUFFIX,pitayaio.com,DIRECT
+    - DOMAIN-SUFFIX,pthceshi.cn,DIRECT
+    - DOMAIN-SUFFIX,pthceshi.com,DIRECT
+    - DOMAIN-SUFFIX,pthcs.org.cn,DIRECT
+    - DOMAIN-SUFFIX,qingsonngxx.com,DIRECT
+    - DOMAIN-SUFFIX,tangdaoya.com,DIRECT
+    - DOMAIN-SUFFIX,tingshuo51.com,DIRECT
+    - DOMAIN-SUFFIX,uuhdedu.com,DIRECT
+    - DOMAIN-SUFFIX,voiceads.cn,DIRECT
+    - DOMAIN-SUFFIX,voicecloud.cn,DIRECT
+    - DOMAIN-SUFFIX,xf-yun.com,DIRECT
+    - DOMAIN-SUFFIX,xfdwz.com,DIRECT
+    - DOMAIN-SUFFIX,xfinfr.com,DIRECT
+    - DOMAIN-SUFFIX,xfliusheng.com,DIRECT
+    - DOMAIN-SUFFIX,xfpaas.com,DIRECT
+    - DOMAIN-SUFFIX,xfpass.com,DIRECT
+    - DOMAIN-SUFFIX,xftrans.cn,DIRECT
+    - DOMAIN-SUFFIX,xftransa.com,DIRECT
+    - DOMAIN-SUFFIX,xfyousheng.cn,DIRECT
+    - DOMAIN-SUFFIX,xfyousheng.com,DIRECT
+    - DOMAIN-SUFFIX,xfyun-doc.ufile.ucloud.com.cn,DIRECT
+    - DOMAIN-SUFFIX,xfyun.cn,DIRECT
+    - DOMAIN-SUFFIX,xfyun.com,DIRECT
+    - DOMAIN-SUFFIX,xiezuoye.com,DIRECT
+    - DOMAIN-SUFFIX,xsmart.link,DIRECT
+    - DOMAIN-SUFFIX,xunfei.cn,DIRECT
+    - DOMAIN-SUFFIX,xunfeia.com,DIRECT
+    - DOMAIN-SUFFIX,xunfeib.com,DIRECT
+    - DOMAIN-SUFFIX,xunfeixxj.com,DIRECT
+    - DOMAIN-SUFFIX,xx-sapce.com,DIRECT
+    - DOMAIN-SUFFIX,yanshiservice.cn,DIRECT
+    - DOMAIN-SUFFIX,yuyin.tv,DIRECT
+    - DOMAIN-SUFFIX,yytiflytek.cn,DIRECT
+    - DOMAIN-SUFFIX,yytiflytek.com,DIRECT
+    - DOMAIN-SUFFIX,zhcyanshi.com,DIRECT
+    - DOMAIN-SUFFIX,zhihuichuangyanshi.com,DIRECT
+    - DOMAIN-SUFFIX,zhihuixuexipt.com,DIRECT
+    - DOMAIN-SUFFIX,zhixue.cn,DIRECT
+    - DOMAIN-SUFFIX,clngaa.com,DIRECT
+    - DOMAIN-SUFFIX,ksyna.com,DIRECT
+    - DOMAIN-SUFFIX,bscstorage.net,DIRECT
+    - DOMAIN-SUFFIX,eccdnx.com,DIRECT
+    - DOMAIN-SUFFIX,pinyuncloud.com,DIRECT
+    - DOMAIN-SUFFIX,steampowered.com.8686c.com,DIRECT
+    - DOMAIN-SUFFIX,steamchina.com,DIRECT
+    - DOMAIN-SUFFIX,zhixue.com,DIRECT
+    - DOMAIN-SUFFIX,zhybedu.cn,DIRECT
+    - DOMAIN-SUFFIX,zyjyyun.com,DIRECT
+    - IP-CIDR,119.28.28.28/32,DIRECT,no-resolve
+    - GEOIP,CN,DIRECT
+    - MATCH,⚓️其他流量
+sub-rules: {}
+listeners: []
+hosts: {}
+dns:
+    enable: true
+    prefer-h3: false
+    ipv6: false
+    ipv6-timeout: 100
+    use-hosts: true
+    use-system-hosts: true
+    respect-rules: false
+    nameserver:
+        - 223.5.5.5
+        - 114.114.114.114
+        - 119.29.29.29
+    fallback:
+        - 8.8.8.8
+        - 1.1.1.1
+    fallback-filter:
+        geoip: true
+        geoip-code: CN
+        ipcidr:
+            - 240.0.0.0/4
+        domain: []
+        geosite: []
+    fallback-lazy-query: false
+    listen: 0.0.0.0:1053
+    listen-routing-mark: 0
+    enhanced-mode: fake-ip
+    fake-ip-range: 198.18.0.1/16
+    fake-ip-range6: ""
+    fake-ip-filter:
+        - dns.msftnsci.com
+        - www.msftnsci.com
+        - www.msftconnecttest.com
+    fake-ip-filter-mode: blacklist
+    fake-ip-ttl: 1
+    default-nameserver:
+        - 223.5.5.5
+        - 114.114.114.114
+        - 119.29.29.29
+    cache-algorithm: ""
+    cache-max-size: 0
+    nameserver-policy:
+        gtm-sg-jiy4j9qco02.timiddns.com: https://cache.server-nameserver.com:30997/dns-query/fixedtoken
+        geosite:cn: 223.5.5.5
+        geosite:geolocation-!cn: 8.8.8.8
+    proxy-server-nameserver: []
+    proxy-server-nameserver-policy: null
+    direct-nameserver: []
+    direct-nameserver-follow-policy: false
+ntp:
+    enable: false
+    server: time.apple.com
+    port: 123
+    interval: 30
+    dialer-proxy: ""
+    write-to-system: false
+tun:
+    enable: true
+    device: Clash Mi
+    stack: gVisor
+    dns-hijack:
+        - 0.0.0.0:53
+    auto-route: true
+    auto-detect-interface: false
+    mtu: 4064
+    gso: false
+    gso-max-size: 0
+    inet4-address:
+        - 198.18.0.1/30
+    inet6-address:
+        - fdfe:dcba:9876::1/126
+    iproute2-table-index: 0
+    iproute2-rule-index: 0
+    auto-redirect: false
+    auto-redirect-input-mark: 0
+    auto-redirect-output-mark: 0
+    auto-redirect-iproute2-fallback-rule-index: 0
+    loopback-address: []
+    strict-route: false
+    route-address: []
+    route-address-set: []
+    route-exclude-address: []
+    route-exclude-address-set: []
+    include-interface: []
+    exclude-interface: []
+    include-uid: []
+    include-uid-range: []
+    exclude-uid: []
+    exclude-uid-range: []
+    exclude-src-port: []
+    exclude-src-port-range: []
+    exclude-dst-port: []
+    exclude-dst-port-range: []
+    include-android-user: []
+    include-package: []
+    exclude-package: []
+    include-mac-address: []
+    exclude-mac-address: []
+    endpoint-independent-nat: false
+    udp-timeout: 0
+    icmp-timeout: 0
+    disable-icmp-forwarding: true
+    congestion-controller: ""
+    file-descriptor: 6
+    inet4-route-address: []
+    inet6-route-address: []
+    inet4-route-exclude-address: []
+    inet6-route-exclude-address: []
+    recvmsgx: true
+    sendmsgx: false
+    processors-per-channel: 1
+tuic-server:
+    enable: false
+    listen: ""
+    token: []
+    users: {}
+    certificate: ""
+    private-key: ""
+    congestion-controller: ""
+    max-idle-time: 15000
+    authentication-timeout: 1000
+    alpn:
+        - h3
+    max-udp-relay-packet-size: 1500
+    cwnd: 0
+iptables:
+    enable: false
+    inbound-interface: lo
+    bypass: []
+    dns-redirect: true
+experimental:
+    fingerprints: []
+    quic-go-disable-gso: false
+    quic-go-disable-ecn: true
+    dialer-ip4p-convert: false
+profile:
+    store-selected: true
+    store-fake-ip: true
+geox-url:
+    geoip: https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geoip.dat
+    mmdb: https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geoip.metadb
+    asn: https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/GeoLite2-ASN.mmdb
+    geosite: https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geosite.dat
+sniffer:
+    enable: false
+    override-destination: true
+    sniffing: []
+    force-domain: []
+    skip-src-address: []
+    skip-dst-address: []
+    skip-domain: []
+    port-whitelist: []
+    force-dns-mapping: true
+    parse-pure-ip: true
+    sniff: {}
+tls:
+    certificate: ""
+    private-key: ""
+    client-auth-type: ""
+    client-auth-cert: ""
+    ech-key: ""
+    custom-certifactes: []
+clash-for-android:
+    append-system-dns: false
+    ui-subtitle-pattern: ""
